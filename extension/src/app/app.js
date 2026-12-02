@@ -158,6 +158,10 @@ function renderReport() {
   });
 
   $('#scopeLabel').textContent = `${t('report.scopeLabel')}: ${scopeText(settings.scope)}`;
+
+  const resumable = canResume();
+  $('#btnStart').textContent = resumable ? t('report.resume', { i: state.cursor + 1 }) : t('report.start');
+  $('#btnRestart').hidden = !resumable;
 }
 
 function dedupeAll() {
@@ -171,6 +175,18 @@ function dedupeAll() {
   }
   state.deduped += drop.size;
   state.items = state.items.filter((item) => !drop.has(item.id));
+  if (drop.size) {
+    // 队列里可能还挂着刚被去掉的条目，同步剔除，否则继续清理时会翻到已不存在的项
+    const alive = new Set(state.items.map((item) => item.id));
+    const processed = state.queue.slice(0, state.cursor).filter((item) => alive.has(item.id)).length;
+    state.queue = state.queue.filter((item) => alive.has(item.id));
+    state.cursor = Math.min(processed, state.queue.length);
+    for (const id of [...state.decisions.keys()]) {
+      if (!alive.has(id)) state.decisions.delete(id);
+    }
+    recountDecisions();
+    saveProgress();
+  }
   state.summary = bm.summarize(state.items, state.folders);
   renderReport();
   toast(t('report.dedupeDone', { n: drop.size }));
@@ -269,6 +285,48 @@ function saveProgress() {
     kept: state.kept,
     deduped: state.deduped
   });
+}
+
+function recountDecisions() {
+  state.deleted = 0;
+  state.moved = 0;
+  state.kept = 0;
+  for (const value of state.decisions.values()) {
+    if (value === 'delete') state.deleted += 1;
+    else if (value === 'keep') state.kept += 1;
+    else state.moved += 1;
+  }
+}
+
+function canResume() {
+  return Boolean(state.queue.length) && state.cursor > 0 && state.cursor < state.queue.length;
+}
+
+function resumeRound() {
+  if (!state.queue.length) {
+    startRound(null);
+    return;
+  }
+  if (state.cursor >= state.queue.length) {
+    show('swipe');
+    endRound();
+    return;
+  }
+  $('#roundEnd').hidden = true;
+  show('swipe');
+  renderCard();
+}
+
+/* 停在当前位置：保留已做的决定，直接进入写回步骤 */
+function stopRound() {
+  previewToken += 1;
+  const frame = $('#frame');
+  frame.hidden = true;
+  frame.classList.remove('loaded');
+  frame.removeAttribute('src');
+  $('#roundEnd').hidden = true;
+  saveProgress();
+  goWrite();
 }
 
 function updateCounters() {
@@ -452,16 +510,9 @@ function undo() {
   if (!state.undoStack.length) return;
   const last = state.undoStack.pop();
   if (last.prev === null) state.decisions.delete(last.id);
-  else state.decisions.set(last.id, last.prev);
+  else   state.decisions.set(last.id, last.prev);
 
-  state.deleted = 0;
-  state.moved = 0;
-  state.kept = 0;
-  for (const value of state.decisions.values()) {
-    if (value === 'delete') state.deleted += 1;
-    else if (value === 'keep') state.kept += 1;
-    else state.moved += 1;
-  }
+  recountDecisions();
 
   if (state.cursor > 0) state.cursor -= 1;
   $('#roundEnd').hidden = true;
@@ -569,6 +620,12 @@ function goWrite() {
   for (const item of state.finalItems) {
     for (let i = 1; i <= item.path.length; i += 1) folders.add(item.path.slice(0, i).join('\u0000'));
   }
+  const left = Math.max(0, state.queue.length - state.cursor);
+  $('#writeNote').hidden = left === 0;
+  $('#writeNote').textContent = left === 0
+    ? ''
+    : t('write.notePartial', { done: state.decisions.size, left });
+  $('#btnBackToSwipe').hidden = left === 0;
   $('#writeTitle').textContent = t('write.title', { name: browserLabel() });
   $('#writeSummary').textContent = t('write.summary', {
     n: state.finalItems.length.toLocaleString(),
@@ -718,7 +775,13 @@ function bind() {
 
   $('#btnDedupe').addEventListener('click', dedupeAll);
   $('#btnCleanEmpty').addEventListener('click', cleanEmptyFolders);
-  $('#btnStart').addEventListener('click', () => startRound(null));
+  $('#btnStart').addEventListener('click', () => {
+    if (canResume()) resumeRound();
+    else startRound(null);
+  });
+  $('#btnRestart').addEventListener('click', () => startRound(null));
+  $('#btnStop').addEventListener('click', stopRound);
+  $('#btnBackToSwipe').addEventListener('click', () => resumeRound());
 
   $('#btnKeep').addEventListener('click', () => decide('keep'));
   $('#btnDelete').addEventListener('click', () => decide('delete'));

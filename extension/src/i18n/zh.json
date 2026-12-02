@@ -48,6 +48,7 @@
   "report.dedupeDone": "已移除 {n} 条重复",
   "report.dedupeNone": "没有发现重复链接",
   "report.start": "开始清理",
+  "report.resume": "继续清理 · 第 {i} 条",
   "report.startHint": "随机顺序 · 滚轮或键盘操作",
   "report.byDomain": "清理这个域名",
   "report.scopeLabel": "将写回",
@@ -61,6 +62,7 @@
   "swipe.next": "下一个",
   "swipe.open": "打开",
   "swipe.undo": "撤销",
+  "swipe.stop": "保留进度，进入下一步",
   "swipe.dup": "重复",
   "swipe.dupMore": "这条链接被保存了 {n} 次",
   "swipe.sameDomain": "同域名还有 {n} 个",
@@ -93,6 +95,7 @@
   "write.backupBtn": "下载备份",
   "write.backupOk": "备份已保存",
   "write.summary": "{n} 条书签 · {f} 个分类",
+  "write.notePartial": "已处理 {done} 条，其余 {left} 条保持原样",
   "write.confirmTitle": "输入 {word} 确认",
   "write.confirmWord": "DELETE",
   "write.confirmPlaceholder": "在此输入",
@@ -102,6 +105,7 @@
   "write.success": "完成，书签已更新。",
   "write.fail": "写入失败：{msg}。原始书签未被改动。",
   "write.restore": "从快照还原",
+  "write.backToSwipe": "继续清理剩下的",
   "write.restoreOk": "已从快照还原",
   "write.export": "改为导出 HTML",
   "write.exportOk": "已导出 {n} 条书签",
@@ -143,5 +147,6 @@
   "err.noBookmarks": "这个浏览器里没有找到书签。",
   "err.parse": "无法把这个文件识别为书签导出文件。",
   "err.permission": "需要授权。请再点一次按钮并允许访问。",
-  "err.tooMany": "文件太大，无法导入。"
+  "err.tooMany": "文件太大，无法导入。",
+  "report.restart": "重新开始"
 }

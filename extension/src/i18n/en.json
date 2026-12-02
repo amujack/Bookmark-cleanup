@@ -48,6 +48,7 @@
   "report.dedupeDone": "Removed {n} duplicates",
   "report.dedupeNone": "No duplicates found",
   "report.start": "Start cleaning",
+  "report.resume": "Resume · bookmark {i}",
   "report.startHint": "Random order · scroll or use the keys",
   "report.byDomain": "Clean this domain",
   "report.scopeLabel": "Writes back to",
@@ -61,6 +62,7 @@
   "swipe.next": "Next",
   "swipe.open": "Open",
   "swipe.undo": "Undo",
+  "swipe.stop": "Keep progress and continue",
   "swipe.dup": "Duplicate",
   "swipe.dupMore": "This link is saved {n} times",
   "swipe.sameDomain": "{n} more from this domain",
@@ -93,6 +95,7 @@
   "write.backupBtn": "Download backup",
   "write.backupOk": "Backup saved",
   "write.summary": "{n} bookmarks · {f} folders",
+  "write.notePartial": "{done} handled so far · the other {left} stay as they are",
   "write.confirmTitle": "Type {word} to confirm",
   "write.confirmWord": "DELETE",
   "write.confirmPlaceholder": "Type here",
@@ -102,6 +105,7 @@
   "write.success": "Done. Your bookmarks are updated.",
   "write.fail": "Write failed: {msg}. Your original bookmarks were left untouched.",
   "write.restore": "Restore from snapshot",
+  "write.backToSwipe": "Keep cleaning the rest",
   "write.restoreOk": "Restored from snapshot",
   "write.export": "Export as HTML instead",
   "write.exportOk": "Exported {n} bookmarks",
@@ -143,5 +147,6 @@
   "err.noBookmarks": "No bookmarks found in this browser.",
   "err.parse": "That file couldn't be read as a bookmark export.",
   "err.permission": "Permission is required. Click the button again and allow access.",
-  "err.tooMany": "That file is too large to import."
+  "err.tooMany": "That file is too large to import.",
+  "report.restart": "Start over"
 }

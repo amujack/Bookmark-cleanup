@@ -13,6 +13,7 @@ First public release.
 - **Reading bookmarks** — imports the live browser tree, or a Netscape-format `.html` export from any browser. UTF-8 first, automatic GBK fallback for exports produced by Chinese-locale browsers.
 - **Checkup screen** — total bookmarks, folder count, duplicate groups, top domains with share bars, and empty folders with a one-click cleanup.
 - **Card-by-card review** — random order, one bookmark per card, with a live page preview. Delete, move, or skip; 30-step undo; wheel, keyboard (`↑`/`↓`/`Del`) and touch gestures.
+- **Partial review** — stop at any card and keep what you have decided so far. Undecided bookmarks are left untouched, the write-back screen shows how many were handled, and you can jump back in where you left off instead of restarting the round.
 - **Automatic page preview** — fetches cover image, title and description on demand. Mounts an iframe only when the response headers allow framing (`X-Frame-Options` / CSP `frame-ancestors`), so cards never wait on a blank frame.
 - **Atomic write-back** — the new tree is built in a staging folder, verified, then swapped in. Any failure rolls back and leaves the original bookmarks untouched. Optional mobile-bookmarks scope, off by default.
 - **Double backup** — automatic `.html` and JSON snapshots before every write, downloadable from the write-back screen.

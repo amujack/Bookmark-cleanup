@@ -104,6 +104,7 @@
         <span class="scope-label" id="scopeLabel"></span>
         <button class="btn btn-primary big" id="btnStart" data-i18n="report.start">Start cleaning</button>
         <span class="muted small" data-i18n="report.startHint"></span>
+        <button class="link-quiet" id="btnRestart" hidden data-i18n="report.restart">Start over</button>
       </div>
     </section>
 
@@ -155,7 +156,12 @@
           <span class="act-key">↓</span><span data-i18n="swipe.keep">Keep</span>
         </button>
       </div>
-      <p class="hint" data-i18n="swipe.hint"></p>
+      <div class="hint-row">
+        <p class="hint" data-i18n="swipe.hint"></p>
+        <button class="stop-link" id="btnStop">
+          <span data-i18n="swipe.stop"></span><span aria-hidden="true"> →</span>
+        </button>
+      </div>
 
       <div class="round-end" id="roundEnd" hidden>
         <h2 data-i18n="swipe.empty">Nothing left in this round.</h2>
@@ -187,6 +193,7 @@
 
       <div class="panel">
         <div class="panel-head"><h2 id="writeSummary"></h2></div>
+        <p class="muted small" id="writeNote" hidden></p>
         <label class="field">
           <span id="confirmLabel"></span>
           <input id="confirmInput" type="text" autocomplete="off" spellcheck="false">
@@ -201,6 +208,7 @@
       <div class="row tight">
         <button class="btn btn-ghost" id="btnExport" data-i18n="write.export">Export as HTML instead</button>
         <button class="btn btn-ghost" id="btnRestore" data-i18n="write.restore">Restore from snapshot</button>
+        <button class="btn btn-ghost" id="btnBackToSwipe" hidden data-i18n="write.backToSwipe">Keep cleaning</button>
       </div>
     </section>
 

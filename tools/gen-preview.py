@@ -44,7 +44,8 @@ const index = (node, path) => {
 };
 index(tree, []);
 
-const settings = { locale: 'en', dedupe: 'smart', keep: 'oldest', preview: true, autoFrame: false, scope: { bar: true, other: true, mobile: false } };
+const localeParam = new URLSearchParams(location.search).get('lang');
+const settings = { locale: localeParam === 'zh' ? 'zh' : 'en', dedupe: 'smart', keep: 'oldest', preview: true, autoFrame: false, scope: { bar: true, other: true, mobile: false } };
 const store = { settings };
 
 window.chrome = {
@@ -109,6 +110,41 @@ if (target === 'report') {
   await until(() => !document.querySelector('#roundEnd').hidden, 400);
   document.querySelector('#btnFinish').click();
   await until(() => !document.querySelector('#screen-write').hidden);
+} else if (target === 'stop') {
+  document.querySelector('#btnScan').click();
+  await until(() => !document.querySelector('#screen-report').hidden);
+  document.querySelector('#btnStart').click();
+  await until(() => !document.querySelector('#screen-swipe').hidden);
+  document.querySelector('#btnDelete').click();
+  await wait(350);
+  document.querySelector('#btnKeep').click();
+  await wait(350);
+  document.querySelector('#btnStop').click();
+  await until(() => !document.querySelector('#screen-write').hidden);
+} else if (target === 'stopback') {
+  document.querySelector('#btnScan').click();
+  await until(() => !document.querySelector('#screen-report').hidden);
+  document.querySelector('#btnStart').click();
+  await until(() => !document.querySelector('#screen-swipe').hidden);
+  document.querySelector('#btnDelete').click();
+  await wait(350);
+  document.querySelector('#btnKeep').click();
+  await wait(350);
+  document.querySelector('#btnStop').click();
+  await until(() => !document.querySelector('#screen-write').hidden);
+  document.querySelector('#btnBackToSwipe').click();
+  await until(() => !document.querySelector('#screen-swipe').hidden);
+} else if (target === 'resume') {
+  document.querySelector('#btnScan').click();
+  await until(() => !document.querySelector('#screen-report').hidden);
+  document.querySelector('#btnStart').click();
+  await until(() => !document.querySelector('#screen-swipe').hidden);
+  document.querySelector('#btnDelete').click();
+  await wait(350);
+  document.querySelector('#btnKeep').click();
+  await wait(350);
+  document.querySelector('#btnSwipeBack').click();
+  await until(() => !document.querySelector('#screen-report').hidden);
 }
 """
 

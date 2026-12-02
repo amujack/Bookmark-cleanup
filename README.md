@@ -30,7 +30,7 @@ The direct download is served from Cloudflare, which is usually faster than GitH
 |---|---|
 | **Read** | Current browser bookmarks, or an `.html` export from any browser (Netscape Bookmark format, UTF-8 or GBK) |
 | **Checkup** | Total bookmarks, folder count, duplicate groups, top domains with share bars, empty folders |
-| **Review** | One card at a time in random order, with a live page preview. Delete / keep / move, 30-step undo, wheel + keyboard + touch |
+| **Review** | One card at a time in random order, with a live page preview. Delete / keep / move, 30-step undo, wheel + keyboard + touch. Stop at any card with **Keep progress and continue** — the rest are left exactly as they are |
 | **Write** | Overwrite the bookmarks bar + other bookmarks (mobile bookmarks optional and off by default), after an automatic backup and a typed `DELETE` confirmation |
 | **Export** | Standards-compliant `.html` importable by Chrome, Edge, Firefox and Safari |
 
