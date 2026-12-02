@@ -321,23 +321,35 @@ Pages 每次 push 非生产分支 / PR 都会生成一个预览 URL（`<hash>.bo
 ### 7.1 打包
 
 ```bash
-npm run pack      # 生成 site/download/bookmark-cleanup-1.1.1.zip
+npm run zip
 ```
 
-该脚本会排除 `tests/` 目录（商店不接受测试文件混在里面），并保持 zip 内的根目录结构（`manifest.json` 必须在 zip 根部）。
+一次生成两个包，用途不同：
+
+| 文件 | 结构 | 用处 |
+|---|---|---|
+| `site/download/bookmark-cleanup-<版本>.zip` | 顶层多一层 `bookmark-cleanup-<版本>/` | 官网「下载 zip 文件」给人手动解压加载 |
+| `dist/bookmark-cleanup-<版本>-store.zip` | `manifest.json` 直接在 zip 根部 | **商店后台只传这个** |
+
+商店两个后台都是把 zip 解开看根目录，多一层文件夹会被判成「清单文件缺失或不可读」，所以提交必须用 `dist/` 里那个。`dist/` 已在 `.gitignore` 里，不进仓库，也不上官网。
+
+两个包都会排除 `tests/`（商店不接受测试文件混在里面）。
 
 上传前自检：
 
 ```bash
 python -c "
-import zipfile; z=zipfile.ZipFile('site/download/bookmark-cleanup-1.1.1.zip')
-n=z.namelist(); print(len(n),'files'); print('manifest at root:', 'manifest.json' in n); print('tests:', [x for x in n if 'test' in x] or 'none')"
+import zipfile, json
+v=json.load(open('extension/manifest.json'))['version']
+for p in [f'site/download/bookmark-cleanup-{v}.zip', f'dist/bookmark-cleanup-{v}-store.zip']:
+    z=zipfile.ZipFile(p); n=z.namelist()
+    print(p, len(n),'files', 'manifest at root:', 'manifest.json' in n, 'tests:', [x for x in n if 'test' in x] or 'none')"
 ```
 
 ### 7.2 Chrome Web Store
 
 1. <https://chromewebstore.google.com/devconsole> → 注册开发者账号，**一次性 5 美元**（需信用卡，国内双币卡可用）
-2. New item → 上传 zip
+2. New item → 上传 `dist/bookmark-cleanup-<版本>-store.zip`
 3. 逐项填写：
 
 | 字段 | 内容 |
@@ -376,7 +388,7 @@ n=z.namelist(); print(len(n),'files'); print('manifest at root:', 'manifest.json
 ### 7.3 Microsoft Edge Add-ons
 
 1. <https://partner.microsoft.com/dashboard/microsoftedge> → 免费注册（无需付费）
-2. New extension → 上传**同一个 zip**（MV3 通用，不用改代码）
+2. New extension → 上传**同一个 `dist/bookmark-cleanup-<版本>-store.zip`**（MV3 通用，不用改代码）
 3. 资料字段与 Chrome 基本一致，截图可复用
 4. 审核通常 1–3 个工作日
 
@@ -423,7 +435,7 @@ git add -A && git commit -m "..." && git push
 # 1) 改 extension/**
 # 2) 同步升版本：extension/manifest.json 的 version
 # 3) 三处版本号对齐：manifest.json / tools/site.config.mjs 的 version / zip 文件名
-npm run pack
+npm run zip
 git add -A && git commit && git push
 # 4) 到 Chrome / Edge 后台 New version → 上传新 zip
 ```

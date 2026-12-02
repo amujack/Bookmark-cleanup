@@ -22,3 +22,6 @@ bookmarks-*.json
 *-backup-*.html
 *-backup-*.json
 bookmark-cleanup-backup*
+
+# 商店上传用的打包产物
+dist/

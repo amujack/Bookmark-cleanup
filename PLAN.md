@@ -750,3 +750,12 @@ tools/                        build-site · check-site · test-core · gen-previ
 **1.1.3 附带**：滑卡页把可用按键列出来（空格/↓ 保留、↑/Del 删除、C 分类、O 打开、Z 撤销、Esc 返回），写入页支持回车提交；本机没有移动端根节点时不再显示这个选项。
 
 `tools/run-ext-test.mjs`（真实 Chrome 跑扩展测试页，30 项）与 `tools/probe-ui-write.mjs`（导入→刷→写全流程 + 回读书签树）补齐了这条链路的自动化验证。
+
+### 15.7 商店提交的两个包
+
+商店后台把 zip 解开看**根目录**，官网那个「解压后加载」的包顶层多一层 `bookmark-cleanup-<版本>/`，直接上传会被判成「清单文件缺失」。`tools/pack-extension.py` 现在一次产出两个：
+
+- `site/download/bookmark-cleanup-<版本>.zip` —— 给人解压用（带顶层文件夹）
+- `dist/bookmark-cleanup-<版本>-store.zip` —— 给商店后台上传（`manifest.json` 在根部），已加入 `.gitignore`
+
+两个包都排除 `tests/`，版本号都从 `manifest.json` 读。官网下载按钮文案改成「下载 zip 文件 / Download ZIP」，不再把版本号写死在按钮上（之前停在了 v1.0.0，和实际包对不上）。
