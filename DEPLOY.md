@@ -10,14 +10,14 @@
 
 | 项 | 状态 |
 |---|---|
-| 本地仓库 | 已 `git init`，`main` 分支，2 个提交，`core.autocrlf=false` + `.gitattributes`（LF 统一） |
+| 本地仓库 | `main` 分支，`core.autocrlf=false` + `.gitattributes`（LF 统一） |
 | 远端 | `origin` → `ssh://git@ssh.github.com:443/amujack/Bookmark-cleanup.git`（443 端口，绕开 22 封锁） |
-| GitHub 仓库 | ✅ 已创建（public）并推送，`main` = `5d1aeb7`，75 个文件，工作区干净 |
-| 本机网络 | `github.com:443` 直连被阻断；系统代理 `127.0.0.1:<port>` 可达；`ssh.github.com:443` 可达 |
-| Cloudflare | 未创建 Pages 项目 |
+| GitHub 仓库 | ✅ public，已推送；`v1.0.0` 已打 tag |
+| 本机网络 | `github.com:443` 直连被阻断；本机代理可用；`ssh.github.com:443` 可达 |
+| Cloudflare Pages | ✅ 已连接 Git 并部署，`https://bookmark-cleanup.mynav.top` 返回 200 |
 | 商店 | 未提交，`site.config.mjs` 里 `chromeStore` / `edgeStore` 仍为空 → 官网按钮降级为 zip 下载（这是刻意设计，避免死链） |
 
-**开始前请确认两件事**：`mynav.top` 的 DNS 是否在 Cloudflare 账号下（决定 §4.1 走自动还是手配 CNAME）、Cloudflare 账号能否登录。GitHub 仓库与代码推送已完成，见 §1。
+**已完成**：代码推送（§1）、Pages 部署与域名绑定（§2–§4）。**剩余**：搜索引擎收录（§6）、商店提交（§7）、商店链接回填（§7.4）。
 
 ---
 
@@ -41,7 +41,7 @@
 
 ```bash
 # 1) 设置代理（仅本次会话）
-export https_proxy=http://127.0.0.1:<port>
+export https_proxy=http://127.0.0.1:<port>   # 本机代理端口
 export http_proxy=http://127.0.0.1:<port>
 
 # 2) 读入 token，不进 shell history
@@ -64,11 +64,13 @@ token 权限：Fine-grained 选 `Contents: Read and write` + `Administration: Re
 
 ### 1.2 方式 B：SSH over 443（本次采用）
 
-本机已有一对 ed25519 密钥，公钥：
+密钥用本机已有的那对 ed25519：
 
+```bash
+cat ~/.ssh/id_ed25519.pub      # 把整行贴到 GitHub
 ```
-# 公钥不写进仓库：注释里带本机用户名与主机名，原文见 ~/.ssh/id_ed25519.pub
-```
+
+> 这里**故意不写公钥原文**。公钥本身可以公开，但 `ssh-keygen` 默认把「用户名@主机名」写进注释，等于顺手把本机标识也发了出去。私有密钥永远留在 `~/.ssh/`，不进仓库、不进备份。
 
 1. 打开 <https://github.com/settings/ssh/new> → Title 随意 → Key 粘贴上面整行 → Add SSH key
 2. 建空仓库（不要勾 README / .gitignore / license；若已勾了会在首推时冲突，见下方「远端已有历史怎么办」）
@@ -521,7 +523,7 @@ Cloudflare 已把新功能全部投向 Workers，Pages 只做维护。当前项�
 | 事件 | 日期 |
 |---|---|
 | 代码完成 | 2026-12-02 |
-| 推送 GitHub（`5d1aeb7`，SSH over 443） | 2026-12-02 |
-| Pages 项目创建 | 待填 |
-| 自定义域名生效 | 待填 |
+| 推送 GitHub（SSH over 443） | 2026-12-02 |
+| Pages 项目创建并首次部署 | 2026-12-02 |
+| 自定义域名生效 | 2026-12-02 |
 | 商店提交 / 过审 | 待填 |
