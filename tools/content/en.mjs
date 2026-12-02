@@ -112,7 +112,7 @@ export const en = {
         {
           h3: 'Download the file',
           p: 'Unzip, open chrome://extensions, enable Developer mode, then Load unpacked.',
-          cta: 'Download v1.0.0'
+          cta: 'Download ZIP'
         }
       ],
       note: 'Store listing is being reviewed. Until it is live, the zip works everywhere the stores do.'
