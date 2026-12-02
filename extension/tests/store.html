@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store screenshots</title>
+<style>
+  :root {
+    --bg: #080b0f;
+    --panel: #0f151b;
+    --line: #1d2833;
+    --text: #e8eef5;
+    --dim: #9aa7b6;
+    --accent: #4ade9b;
+    --accent-dim: #1c4636;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    width: 1280px;
+    height: 800px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -20% -10% auto -30%;
+    height: 120%;
+    background:
+      radial-gradient(720px 520px at 26% 34%, rgba(74, 222, 155, 0.13), transparent 70%),
+      radial-gradient(900px 700px at 88% 62%, rgba(56, 124, 255, 0.10), transparent 72%);
+    pointer-events: none;
+  }
+
+  .shot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    height: 800px;
+    padding: 0 56px 0 72px;
+  }
+
+  .copy { width: 446px; flex: 0 0 446px; }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 26px;
+    color: #cfdae6;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+
+  .brand img { width: 26px; height: 26px; }
+
+  h1 {
+    margin: 0 0 16px;
+    font-size: 40px;
+    line-height: 1.14;
+    letter-spacing: -0.8px;
+    font-weight: 700;
+  }
+
+  h1 em { font-style: normal; color: var(--accent); }
+
+  p {
+    margin: 0 0 24px;
+    color: var(--dim);
+    font-size: 15px;
+    line-height: 1.62;
+  }
+
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 11px;
+    color: #c3cedb;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(74, 222, 155, 0.14);
+  }
+
+  .frame {
+    position: relative;
+    width: 704px;
+    height: 780px;
+    margin-left: auto;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--panel);
+    box-shadow: 0 34px 90px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  }
+
+  .frame::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 28px;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(to top, var(--panel), rgba(15, 21, 27, 0));
+  }
+
+  .frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    pointer-events: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div class="shot">
+  <div class="copy" id="copy"></div>
+  <div class="frame"><iframe id="app" src="about:blank"></iframe></div>
+</div>
+<script>
+  const COPY = {
+    en: {
+      report: {
+        h1: 'See what is <em>actually</em> in your bookmarks',
+        p: 'One scan shows the real count, how many are duplicates, and which domains quietly ate the most.',
+        li: ['Duplicates found across folders', 'Per-domain totals, not guesses', 'Runs entirely on your machine']
+      },
+      swipe: {
+        h1: 'Clean them like <em>scrolling a feed</em>',
+        p: 'One card at a time, with a real preview of the page. Keep, delete or file it — wheel, keys or buttons.',
+        li: ['Wheel down keeps, up deletes', 'Space / Del / C / O / Z shortcuts', '30 steps of undo']
+      },
+      move: {
+        h1: 'File it <em>where it belongs</em>, in one tap',
+        p: 'Pick a folder without leaving the card. Search the folders you already have instead of building new ones.',
+        li: ['Move into any existing folder', 'Search across the whole tree', 'The card keeps its place']
+      },
+      write: {
+        h1: 'Nothing changes until you <em>type DELETE</em>',
+        p: 'Writing back is a deliberate step: a backup is taken first, then only the areas you picked are replaced.',
+        li: ['Automatic backup before writing', 'Only the areas you choose', 'Restore from the snapshot']
+      },
+      resume: {
+        h1: 'Stop whenever. <em>Pick up where you left off.</em>',
+        p: 'Progress lives on your machine, so a 900-bookmark cleanup does not have to happen in one sitting.',
+        li: ['Resume at the same card', 'Keep every decision you made', 'Start over with one click']
+      }
+    },
+    zh: {
+      report: {
+        h1: '先看清书签里<em>到底有什么</em>',
+        p: '扫一次就知道真实条数、有多少重复，以及哪些域名悄悄占掉最多。',
+        li: ['跨文件夹识别重复', '按域名统计，不是估算', '全程只在本机运行']
+      },
+      swipe: {
+        h1: '像<em>刷短视频</em>一样清理书签',
+        p: '一次一张卡，带真实页面预览。保留、删除、归档——滚轮、按键或按钮都行。',
+        li: ['下滑保留，上滑删除', '空格 / Del / C / O / Z 快捷键', '30 步撤销']
+      },
+      move: {
+        h1: '顺手<em>归到该去的文件夹</em>',
+        p: '不用离开卡片就能选文件夹，已有目录可以直接搜，不必再新建一层。',
+        li: ['移入任意已有文件夹', '整棵树里搜索', '卡片停在原位']
+      },
+      write: {
+        h1: '没输入 <em>DELETE</em> 就不会动你的书签',
+        p: '写回是一个明确的动作：先自动备份，然后只替换你勾选的部分。',
+        li: ['写入前自动备份', '只覆盖你选的分类', '可随时从快照还原']
+      },
+      resume: {
+        h1: '随时停下，<em>下次接着来</em>',
+        p: '进度存在本机，900 条书签的清理不必一次做完。',
+        li: ['从同一张卡继续', '保留已做的每个决定', '一键重新开始']
+      }
+    }
+  };
+
+  const params = new URLSearchParams(location.search);
+  const shot = params.get('shot') || 'swipe';
+  const lang = params.get('lang') === 'zh' ? 'zh' : 'en';
+  const copy = COPY[lang][shot];
+
+  document.documentElement.lang = lang;
+  document.querySelector('#copy').innerHTML = `
+    <div class="brand"><img src="../assets/icons/icon-32.png" alt="">Bookmark Cleanup</div>
+    <h1>${copy.h1}</h1>
+    <p>${copy.p}</p>
+    <ul>${copy.li.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+
+  const map = { report: 'report', swipe: 'swipe', move: 'swipe', write: 'stop', resume: 'resume' };
+  const frame = document.querySelector('#app');
+  frame.src = `preview.html?screen=${map[shot]}&lang=${lang}`;
+
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const until = async (fn, tries = 160) => {
+    for (let i = 0; i < tries; i += 1) {
+      try { if (fn()) return true; } catch { /* iframe not ready */ }
+      await wait(50);
+    }
+    return false;
+  };
+
+  (async () => {
+    const doc = () => frame.contentDocument;
+    // 等预览页自己的驱动脚本把目标屏幕切好
+    const targetScreen = { report: '#screen-report', swipe: '#screen-swipe', move: '#screen-swipe', write: '#screen-write', resume: '#screen-report' }[shot];
+    const ok = await until(() => doc() && doc().querySelector(targetScreen) && !doc().querySelector(targetScreen).hidden);
+    if (!ok) document.title = 'SHOT TIMEOUT';
+    if (shot === 'move') {
+      doc().querySelector('#btnMove').click();
+      await until(() => doc().querySelector('#sheet') && !doc().querySelector('#sheet').hidden);
+      await wait(500);
+    }
+    // 写回页比别的屏幕高，把版式节距收一点，保证红色按钮和提示行都进画面
+    if (shot === 'write') {
+      const style = doc().createElement('style');
+      style.textContent = `
+        #screen-write { padding-top: 6px; }
+        #screen-write h1 { font-size: 25px; margin: 0 0 4px; }
+        #screen-write > .muted { margin-bottom: 10px; font-size: 13px; }
+        #screen-write .panel { padding: 12px 14px; margin-bottom: 10px; }
+        #screen-write .panel h2 { font-size: 13px; margin-bottom: 6px; }
+        #screen-write .check { margin: 4px 0; font-size: 13px; }
+      `;
+      doc().head.appendChild(style);
+    }
+    await wait(900);
+    // 底部提示行偶尔差几像素，滚一点点比把卡片压扁更自然
+    try { frame.contentWindow.scrollTo(0, 14); } catch { /* ignore */ }
+    await wait(250);
+    document.title = 'READY';
+  })();
+</script>
+</body>
+</html>

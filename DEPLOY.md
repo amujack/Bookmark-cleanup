@@ -360,12 +360,16 @@ for p in [f'site/download/bookmark-cleanup-{v}.zip', f'dist/bookmark-cleanup-{v}
 | Category | Productivity |
 | Language | English（再补 Chinese (Simplified) 本地化） |
 | Store icon | 128×128（`assets/icons/icon-128.png`） |
-| Screenshots | 1280×800，5 张：体检页、滑动卡、分类抽屉、写回页、前后对比 |
+| Screenshots | 1280×800 ×5，直接上传 `store-shots/` 下的 `report-en` / `swipe-en` / `move-en` / `write-en` / `resume-en`（中文版同名 `-zh`） |
 | Small promo tile | 440×280 |
 | Marquee promo tile | 1400×560（可选，用于首页推荐位） |
 | Homepage URL | `https://bookmark-cleanup.mynav.top/` |
 | Privacy policy URL | `https://bookmark-cleanup.mynav.top/privacy/` |
 | Support URL | `https://github.com/amujack/Bookmark-cleanup/issues` |
+
+3.1 截图不用自己拍：`npm run shots` 会用无头 Chrome 打开 `extension/tests/store.html`，
+把真实界面套进 1280×800 的版式里，一次生成中英各 5 张（`store-shots/<screen>-<lang>.png`）。
+界面是真的 DOM，不是拼的图；改完界面重跑一次即可。
 
 4. **权限理由**（每一项都必须写，写不清一定被打回）：
 

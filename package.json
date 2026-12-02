@@ -13,6 +13,7 @@
     "assets": "python tools/make-icons.py && python tools/make-og.py",
     "preview": "python tools/gen-preview.py",
     "test:ext": "node tools/run-ext-test.mjs tests/writer.html",
-    "test:ui": "node tools/probe-ui-write.mjs"
+    "test:ui": "node tools/probe-ui-write.mjs",
+    "shots": "node tools/make-store-shots.mjs"
   }
 }

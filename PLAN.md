@@ -759,3 +759,7 @@ tools/                        build-site · check-site · test-core · gen-previ
 - `dist/bookmark-cleanup-<版本>-store.zip` —— 给商店后台上传（`manifest.json` 在根部），已加入 `.gitignore`
 
 两个包都排除 `tests/`，版本号都从 `manifest.json` 读。官网下载按钮文案改成「下载 zip 文件 / Download ZIP」，不再把版本号写死在按钮上（之前停在了 v1.0.0，和实际包对不上）。
+
+### 15.8 商店截图
+
+商店要求 1280×800 截图，手拍会跟真实界面对不上。`tools/make-store-shots.mjs` 起本地静态服务 + 无头 Chrome，打开 `extension/tests/store.html`（左侧卖点文案 + 右侧真实界面 iframe），等界面切到目标屏幕后整屏截图，一次出中英各 5 张：`report` / `swipe` / `move` / `write` / `resume`。界面是真实 DOM，改版后 `npm run shots` 重跑即可。产物在 `store-shots/`。
