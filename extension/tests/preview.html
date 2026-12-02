@@ -199,6 +199,7 @@
           <input id="confirmInput" type="text" autocomplete="off" spellcheck="false">
         </label>
         <button class="btn btn-danger wide" id="btnWrite" disabled data-i18n="write.btn">Overwrite bookmarks</button>
+        <p class="warn small" id="writeFailHint" hidden></p>
         <div class="progress-line" id="writeProgress" hidden>
           <div class="track"><i id="writeFill"></i></div>
           <span id="writeProgressText"></span>
@@ -304,7 +305,7 @@ const store = { settings };
 window.chrome = {
   runtime: {
     getURL: (p) => origin + '/' + String(p).replace(/^\.?\/+/, ''),
-    getManifest: () => ({ version: '1.1.0' }),
+    getManifest: () => ({ version: '1.1.1' }),
     openOptionsPage: () => {},
     onMessage: { addListener: () => {} }
   },

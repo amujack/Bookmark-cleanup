@@ -4,7 +4,7 @@
 
 > Clean up your browser bookmarks like scrolling short videos.
 
-**v1.1.0** · Manifest V3 · Chrome 116+ / Edge 116+ · MIT · [Website](https://bookmark-cleanup.mynav.top/) · [Releases](https://github.com/amujack/Bookmark-cleanup/releases)
+**v1.1.1** · Manifest V3 · Chrome 116+ / Edge 116+ · MIT · [Website](https://bookmark-cleanup.mynav.top/) · [Releases](https://github.com/amujack/Bookmark-cleanup/releases)
 
 ---
 
@@ -12,7 +12,7 @@
 
 | | |
 |---|---|
-| **Direct download** | [bookmark-cleanup-1.1.0.zip](https://bookmark-cleanup.mynav.top/download/bookmark-cleanup-1.1.0.zip) — unzip, then *Load unpacked* |
+| **Direct download** | [bookmark-cleanup-1.1.1.zip](https://bookmark-cleanup.mynav.top/download/bookmark-cleanup-1.1.1.zip) — unzip, then *Load unpacked* |
 | **Chrome Web Store** | _in review_ |
 | **Microsoft Edge Add-ons** | _in review_ |
 | **All versions** | [Releases](https://github.com/amujack/Bookmark-cleanup/releases) |
@@ -84,7 +84,7 @@ The extension requests no host permission at install time. The optional one is a
 npm test        # core logic assertions (URL normalisation, duplicates, queue, decisions)
 npm run build   # render site/ from tools/content/*.mjs
 npm run check   # crawl the built site: links, canonical, hreflang, JSON-LD, title/description width
-npm run zip     # rebuild site/download/bookmark-cleanup-1.1.0.zip
+npm run zip     # rebuild site/download/bookmark-cleanup-1.1.1.zip
 npm run assets  # regenerate icons and OG images (needs Python + Pillow)
 npm run preview # regenerate extension/tests/preview.html fixtures
 ```

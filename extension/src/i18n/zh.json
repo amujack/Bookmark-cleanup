@@ -104,6 +104,7 @@
   "write.progress": "正在写入 {done} / {total}",
   "write.success": "完成，书签已更新。",
   "write.fail": "写入失败：{msg}。原始书签未被改动。",
+  "write.busy": "本浏览器里另一次写入正在进行，等它结束后再试。",
   "write.restore": "从快照还原",
   "write.backToSwipe": "继续清理剩下的",
   "write.restoreOk": "已从快照还原",
@@ -148,5 +149,6 @@
   "err.parse": "无法把这个文件识别为书签导出文件。",
   "err.permission": "需要授权。请再点一次按钮并允许访问。",
   "err.tooMany": "文件太大，无法导入。",
-  "report.restart": "重新开始"
+  "report.restart": "重新开始",
+  "write.mayNeedRestore": "书签可能已被部分改动。点下面的「从快照还原」可以恢复。"
 }

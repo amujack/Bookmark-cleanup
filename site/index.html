@@ -27,7 +27,7 @@
 <link rel="icon" href="/assets/img/icon-512.png" sizes="512x512">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bookmark-cleanup.mynav.top/#website","url":"https://bookmark-cleanup.mynav.top/","name":"Bookmark Cleanup","inLanguage":"en","publisher":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"}},{"@type":"SoftwareApplication","@id":"https://bookmark-cleanup.mynav.top/#app","name":"Bookmark Cleanup","applicationCategory":"BrowserApplication","operatingSystem":"Chrome 116+, Microsoft Edge 116+","url":"https://bookmark-cleanup.mynav.top/","downloadUrl":"/download/bookmark-cleanup-1.1.0.zip","softwareVersion":"1.1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Swipe to clean","Duplicate radar","Clean by domain","One-tap recategorize","Reversible write-back","100% local"],"publisher":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Bookmark Cleanup free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, no account, no paid tier, no feature locked behind a subscription."}},{"@type":"Question","name":"Does cleaning delete my bookmarks permanently?","acceptedAnswer":{"@type":"Answer","text":"Not until you write back, and writing back requires typing DELETE. Until then your changes exist only inside the review session, and you can close the tab and lose nothing. A backup file is generated before any write."}},{"@type":"Question","name":"Does it work in Microsoft Edge?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is the same Manifest V3 build, published to both the Chrome Web Store and Edge Add-ons."}},{"@type":"Question","name":"Can I undo a cleanup?","acceptedAnswer":{"@type":"Answer","text":"During the review you can undo up to 30 steps with Z. After writing back, restore the JSON snapshot the extension saved — it rebuilds the exact tree you had before."}},{"@type":"Question","name":"How are duplicates detected?","acceptedAnswer":{"@type":"Answer","text":"Each URL is normalised: hostname lowercased, www removed, tracking parameters (utm_*, fbclid, spm, gclid and others) removed, remaining parameters sorted, anchor dropped, trailing slash trimmed. Two links that normalise to the same string are treated as the same page."}},{"@type":"Question","name":"Are my bookmarks uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. There is no server. The optional page preview fetches a page directly from your browser to read its title and cover image, and stores the result locally."}},{"@type":"Question","name":"Can I clean bookmarks from another browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export an .html bookmark file from Firefox or Safari, import it here, review it, then write the result back to Chrome or Edge."}},{"@type":"Question","name":"What about mobile bookmarks?","acceptedAnswer":{"@type":"Answer","text":"They are excluded by default, because they sync from your phone and rewriting them can reshuffle bookmarks on every signed-in device. You can enable them with an explicit toggle."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bookmark-cleanup.mynav.top/#website","url":"https://bookmark-cleanup.mynav.top/","name":"Bookmark Cleanup","inLanguage":"en","publisher":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"}},{"@type":"SoftwareApplication","@id":"https://bookmark-cleanup.mynav.top/#app","name":"Bookmark Cleanup","applicationCategory":"BrowserApplication","operatingSystem":"Chrome 116+, Microsoft Edge 116+","url":"https://bookmark-cleanup.mynav.top/","downloadUrl":"/download/bookmark-cleanup-1.1.1.zip","softwareVersion":"1.1.1","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Swipe to clean","Duplicate radar","Clean by domain","One-tap recategorize","Reversible write-back","100% local"],"publisher":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Bookmark Cleanup free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, no account, no paid tier, no feature locked behind a subscription."}},{"@type":"Question","name":"Does cleaning delete my bookmarks permanently?","acceptedAnswer":{"@type":"Answer","text":"Not until you write back, and writing back requires typing DELETE. Until then your changes exist only inside the review session, and you can close the tab and lose nothing. A backup file is generated before any write."}},{"@type":"Question","name":"Does it work in Microsoft Edge?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is the same Manifest V3 build, published to both the Chrome Web Store and Edge Add-ons."}},{"@type":"Question","name":"Can I undo a cleanup?","acceptedAnswer":{"@type":"Answer","text":"During the review you can undo up to 30 steps with Z. After writing back, restore the JSON snapshot the extension saved — it rebuilds the exact tree you had before."}},{"@type":"Question","name":"How are duplicates detected?","acceptedAnswer":{"@type":"Answer","text":"Each URL is normalised: hostname lowercased, www removed, tracking parameters (utm_*, fbclid, spm, gclid and others) removed, remaining parameters sorted, anchor dropped, trailing slash trimmed. Two links that normalise to the same string are treated as the same page."}},{"@type":"Question","name":"Are my bookmarks uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. There is no server. The optional page preview fetches a page directly from your browser to read its title and cover image, and stores the result locally."}},{"@type":"Question","name":"Can I clean bookmarks from another browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export an .html bookmark file from Firefox or Safari, import it here, review it, then write the result back to Chrome or Edge."}},{"@type":"Question","name":"What about mobile bookmarks?","acceptedAnswer":{"@type":"Answer","text":"They are excluded by default, because they sync from your phone and rewriting them can reshuffle bookmarks on every signed-in device. You can enable them with an explicit toggle."}}]}]}</script>
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -49,7 +49,7 @@
       <a class="nav-hide" href="/#how">How it works</a>
       <a href="/guide/">Guides</a>
       <a class="nav-hide" href="/#faq">FAQ</a>
-      <a class="nav-cta" href="/download/bookmark-cleanup-1.1.0.zip">Install</a>
+      <a class="nav-cta" href="/download/bookmark-cleanup-1.1.1.zip">Install</a>
       <a class="lang" href="/zh/" hreflang="zh-Hans">中文</a>
     </nav>
   </div>
@@ -61,7 +61,7 @@
         <h1>Clean up your bookmarks like scrolling short videos.</h1>
         <p class="lede">Bookmark Cleanup shows you one saved link at a time. Swipe down to keep it, swipe up to delete it. Duplicate links get flagged automatically, and nothing is written back until you confirm.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="/download/bookmark-cleanup-1.1.0.zip">Download for Chrome</a>
+          <a class="btn btn-primary" href="/download/bookmark-cleanup-1.1.1.zip">Download for Chrome</a>
           <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
         <p class="trust"><span><i class="dot"></i>No account</span><span><i class="dot"></i>No upload</span><span><i class="dot"></i>Undo on every swipe</span></p>
@@ -206,20 +206,20 @@
     <div class="install">
       <h3>Chrome Web Store</h3>
       <p>Install from the Chrome Web Store and pin the icon to your toolbar.</p>
-      <a class="btn btn-primary" href="/download/bookmark-cleanup-1.1.0.zip">Download for Chrome</a>
-      <span class="meta">v1.1.0 · Manifest V3</span>
+      <a class="btn btn-primary" href="/download/bookmark-cleanup-1.1.1.zip">Download for Chrome</a>
+      <span class="meta">v1.1.1 · Manifest V3</span>
     </div>
     <div class="install">
       <h3>Microsoft Edge Add-ons</h3>
       <p>Identical build, installed from the Edge add-on store.</p>
-      <a class="btn btn-ghost" href="/download/bookmark-cleanup-1.1.0.zip">Download for Edge</a>
-      <span class="meta">v1.1.0 · Manifest V3</span>
+      <a class="btn btn-ghost" href="/download/bookmark-cleanup-1.1.1.zip">Download for Edge</a>
+      <span class="meta">v1.1.1 · Manifest V3</span>
     </div>
     <div class="install">
       <h3>Download the file</h3>
       <p>Unzip, open chrome://extensions, enable Developer mode, then Load unpacked.</p>
-      <a class="btn" href="/download/bookmark-cleanup-1.1.0.zip">Download v1.0.0</a>
-      <span class="meta">v1.1.0 · Manifest V3</span>
+      <a class="btn" href="/download/bookmark-cleanup-1.1.1.zip">Download v1.0.0</a>
+      <span class="meta">v1.1.1 · Manifest V3</span>
     </div>
       </div>
       <p class="trust"><span><i class="dot"></i>Store listing is being reviewed. Until it is live, the zip works everywhere the stores do.</span></p>

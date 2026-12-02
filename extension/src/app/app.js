@@ -31,6 +31,7 @@ const state = {
   moved: 0,
   kept: 0,
   deduped: 0,
+  writing: false,
   initialTotal: 0,
   dupCounts: new Map(),
   domainCounts: new Map(),
@@ -641,6 +642,7 @@ function goWrite() {
   $('#btnWrite').textContent = t('write.btn');
   $('#writeProgress').hidden = true;
   $('#backupState').textContent = '';
+  $('#writeFailHint').hidden = true;
   state.backupDone = false;
   $('#roundEnd').hidden = true;
   show('write');
@@ -658,7 +660,21 @@ async function doBackup() {
   $('#backupState').textContent = t('write.backupOk');
 }
 
+function setWriteBusy(busy) {
+  state.writing = busy;
+  const controls = [
+    '#scopeBar', '#scopeOther', '#scopeMobile',
+    '#confirmInput', '#btnBackup', '#btnRestore', '#btnExport', '#btnBackToSwipe'
+  ];
+  for (const selector of controls) {
+    const node = $(selector);
+    if (node) node.disabled = busy;
+  }
+}
+
 async function doWrite() {
+  if (state.writing) return;
+
   const scope = {
     bar: $('#scopeBar').checked,
     other: $('#scopeOther').checked,
@@ -670,11 +686,16 @@ async function doWrite() {
   }
   if ($('#confirmInput').value.trim().toUpperCase() !== 'DELETE') return;
 
+  setWriteBusy(true);
+  $('#writeFailHint').hidden = true;
   $('#btnWrite').disabled = true;
   $('#writeProgress').hidden = false;
   $('#btnWrite').textContent = t('write.progress', { done: 0, total: state.finalItems.length });
 
   try {
+    // 先落一份快照：写入中途失败时，用户手上永远有一个可以点“从快照还原”的状态
+    await snapshotCurrentTree();
+
     await writeBack(state.finalItems, scope, (done, total) => {
       $('#writeFill').style.width = `${(done / Math.max(total, 1)) * 100}%`;
       $('#writeProgressText').textContent = t('write.progress', { done, total });
@@ -682,9 +703,23 @@ async function doWrite() {
     await setSettings({ scope });
     await showDone();
   } catch (error) {
-    $('#btnWrite').disabled = false;
+    const code = error && error.message;
+    if (code === 'write-busy') {
+      toast(t('write.busy'));
+    } else if (code === 'scope-empty' || code === 'scope-missing') {
+      toast(t('write.scopeTitle'));
+    } else {
+      toast(t('write.fail', { msg: code || 'error' }));
+    }
+    // 只有在清空/搬移阶段失败，原始书签才可能被动过
+    if (error && error.treeMayBeChanged) {
+      $('#writeFailHint').textContent = t('write.mayNeedRestore');
+      $('#writeFailHint').hidden = false;
+    }
+  } finally {
+    setWriteBusy(false);
     $('#btnWrite').textContent = t('write.btn');
-    toast(t('write.fail', { msg: (error && error.message) || 'error' }));
+    $('#btnWrite').disabled = $('#confirmInput').value.trim().toUpperCase() !== 'DELETE';
   }
 }
 
@@ -891,6 +926,7 @@ function bind() {
   });
 
   $('#confirmInput').addEventListener('input', (event) => {
+    if (state.writing) return;
     const ok = event.target.value.trim().toUpperCase() === 'DELETE';
     $('#btnWrite').disabled = !ok;
     $('#btnWrite').textContent = ok ? t('write.btn') : t('write.btnDisabled');

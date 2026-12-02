@@ -194,6 +194,74 @@ chrome.bookmarks.create = originalCreate;
 eq('writeBack throws on failure', threw, true);
 eq('original tree survives a failed write', JSON.stringify(titlesOf('1')), before);
 
+// 上次写入被打断留下的暂存目录，开写前应被清掉
+await seed();
+await chrome.bookmarks.create({ parentId: '1', title: '__bookmark_cleanup_staging__' });
+await writeBack(
+  [{ title: 'Fresh', url: 'https://fresh.example/', path: [], rootId: '1' }],
+  { bar: true, other: false, mobile: false }
+);
+eq('stale staging folder swept before writing', titlesOf('1').some((t) => t.includes('staging')), false);
+
+// 另一个标签页正在写：必须拒绝，且一根书签都不许动
+await seed();
+const beforeLock = JSON.stringify(titlesOf('1'));
+const lockAt = Date.now();
+await chrome.storage.local.set({ writeLock: { token: 'other-tab', at: lockAt } });
+let busyError = null;
+try {
+  await writeBack(
+    [{ title: 'Nope', url: 'https://nope.example/', path: [], rootId: '1' }],
+    { bar: true, other: false, mobile: false }
+  );
+} catch (error) {
+  busyError = error;
+}
+eq('concurrent write rejected', busyError && busyError.message, 'write-busy');
+eq('rejected write leaves the tree untouched', JSON.stringify(titlesOf('1')), beforeLock);
+await chrome.storage.local.remove('writeLock');
+
+// 成功写入后锁要释放，失败时也不能把锁留在那里
+eq('lock released after success', (await chrome.storage.local.get('writeLock')).writeLock, undefined);
+
+// 过期锁（比如上次标签页崩了）不该永久挡住写入
+await seed();
+await chrome.storage.local.set({ writeLock: { token: 'stale', at: Date.now() - 10 * 60 * 1000 } });
+let staleOk = false;
+try {
+  await writeBack(
+    [{ title: 'After stale', url: 'https://after.example/', path: [], rootId: '1' }],
+    { bar: true, other: false, mobile: false }
+  );
+  staleOk = true;
+} catch { /* ignore */ }
+eq('stale lock ignored', staleOk, true);
+await chrome.storage.local.remove('writeLock');
+
+// 失败时要带上出错阶段，UI 靠它判断原始书签是否可能被动过
+await seed();
+let phaseError = null;
+let phaseCalls = 0;
+chrome.bookmarks.create = async (arg) => {
+  phaseCalls += 1;
+  if (phaseCalls === 4) throw new Error('simulated failure');
+  return originalCreate(arg);
+};
+try {
+  await writeBack(
+    [
+      { title: 'A', url: 'https://a.example/', path: [], rootId: '1' },
+      { title: 'B', url: 'https://b.example/', path: ['X'], rootId: '1' }
+    ],
+    { bar: true, other: false, mobile: false }
+  );
+} catch (error) {
+  phaseError = error;
+}
+chrome.bookmarks.create = originalCreate;
+eq('failure carries its phase', phaseError && phaseError.phase, 'emit');
+eq('emit failure does not flag the tree as changed', phaseError && phaseError.treeMayBeChanged, false);
+
 document.querySelector('#out').innerHTML =
   lines.map((l) => (l.startsWith('FAIL') ? `<span class="fail">${l}</span>` : `<span class="ok">${l}</span>`)).join('\n') +
   `\n\n${pass} passed, ${fail} failed`;

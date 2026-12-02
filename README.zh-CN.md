@@ -4,7 +4,7 @@
 
 > 像刷短视频一样，清理你的浏览器书签。
 
-**v1.1.0** · Manifest V3 · Chrome 116+ / Edge 116+ · MIT · [官网](https://bookmark-cleanup.mynav.top/zh/) · [版本历史](https://github.com/amujack/Bookmark-cleanup/releases)
+**v1.1.1** · Manifest V3 · Chrome 116+ / Edge 116+ · MIT · [官网](https://bookmark-cleanup.mynav.top/zh/) · [版本历史](https://github.com/amujack/Bookmark-cleanup/releases)
 
 ---
 
@@ -12,7 +12,7 @@
 
 | | |
 |---|---|
-| **直接下载** | [bookmark-cleanup-1.1.0.zip](https://bookmark-cleanup.mynav.top/download/bookmark-cleanup-1.1.0.zip)（解压后「加载已解压的扩展程序」） |
+| **直接下载** | [bookmark-cleanup-1.1.1.zip](https://bookmark-cleanup.mynav.top/download/bookmark-cleanup-1.1.1.zip)（解压后「加载已解压的扩展程序」） |
 | **Chrome 应用商店** | _审核中_ |
 | **Edge 加载项** | _审核中_ |
 | **所有版本** | [Releases](https://github.com/amujack/Bookmark-cleanup/releases) |
@@ -84,7 +84,7 @@ const blocked =
 npm test        # 核心逻辑断言（URL 归一化、去重、队列、决策）
 npm run build   # 从 tools/content/*.mjs 渲染 site/
 npm run check   # 爬站自检：内链、canonical、hreflang、JSON-LD、标题/描述宽度
-npm run zip     # 重新打包 site/download/bookmark-cleanup-1.1.0.zip
+npm run zip     # 重新打包 site/download/bookmark-cleanup-1.1.1.zip
 npm run assets  # 重新生成图标与 OG 图（需 Python + Pillow）
 npm run preview # 重新生成 extension/tests/preview.html 的测试数据
 ```

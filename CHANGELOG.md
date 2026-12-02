@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] — 2026-12-02
+
+### Fixed
+
+- **Two writes could destroy bookmarks.** If a second write started while the first was still building its staging tree (a second tab, or the confirm field re-enabling the button mid-write), the second cleared the root folders — including the first run's staging folder. The first run then died with `Can't find parent bookmark for id.` **after** the original bookmarks were already gone. Reproduced in a real browser: 4,000 bookmarks in, 5 bookmarks out. Writes now take a lock (`writeLock`, 2-minute TTL, released in `finally`), the confirm input can no longer re-enable the button while writing, and a staging folder left behind by an interrupted run is swept before starting.
+
+### Added
+
+- Every write now stores a snapshot **before** it touches anything, so “Restore from snapshot” is always available even if the backup button was never pressed.
+- Failures carry the phase they died in (`emit`, `clear`, `move`…). The write screen now tells you whether the bookmark tree may have been partly changed, instead of always claiming it was untouched.
+
 ## [1.1.0] — 2026-12-02
 
 ### Added
@@ -41,5 +52,6 @@ First public release.
 - Chrome 116+ and Edge 116+ (Manifest V3).
 - Tested with up to 5,000 bookmarks. Write-back is a serial API loop, so time grows linearly beyond that.
 
+[1.1.1]: https://github.com/amujack/Bookmark-cleanup/releases/tag/v1.1.1
 [1.1.0]: https://github.com/amujack/Bookmark-cleanup/releases/tag/v1.1.0
 [1.0.0]: https://github.com/amujack/Bookmark-cleanup/releases/tag/v1.0.0

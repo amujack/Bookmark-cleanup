@@ -104,6 +104,7 @@
   "write.progress": "Writing {done} of {total}",
   "write.success": "Done. Your bookmarks are updated.",
   "write.fail": "Write failed: {msg}. Your original bookmarks were left untouched.",
+  "write.busy": "Another write is already running in this browser. Wait for it to finish, then try again.",
   "write.restore": "Restore from snapshot",
   "write.backToSwipe": "Keep cleaning the rest",
   "write.restoreOk": "Restored from snapshot",
@@ -148,5 +149,6 @@
   "err.parse": "That file couldn't be read as a bookmark export.",
   "err.permission": "Permission is required. Click the button again and allow access.",
   "err.tooMany": "That file is too large to import.",
-  "report.restart": "Start over"
+  "report.restart": "Start over",
+  "write.mayNeedRestore": "The bookmark tree may have been partly changed. Use “Restore from snapshot” below to put it back."
 }

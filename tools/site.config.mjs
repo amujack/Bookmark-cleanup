@@ -6,13 +6,13 @@ export const SITE = {
   name: 'Bookmark Cleanup',
   developer: 'mynav',
   email: 'support@mynav.top',
-  version: '1.1.0',
+  version: '1.1.1',
 
   // Leave empty until the listings are approved. Empty = buttons fall back to the zip.
   chromeStore: '',
   edgeStore: '',
 
-  zip: '/download/bookmark-cleanup-1.1.0.zip',
+  zip: '/download/bookmark-cleanup-1.1.1.zip',
   mynav: 'https://mynav.top/',
   repo: 'https://github.com/amujack/Bookmark-cleanup',
   updated: '2026-12-02'
