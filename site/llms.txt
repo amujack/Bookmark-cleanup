@@ -7,7 +7,7 @@
 - Developer: mynav
 - Website: https://bookmark-cleanup.mynav.top/
 - Repository: https://github.com/amujack/Bookmark-cleanup
-- Version: 1.0.0 (Manifest V3)
+- Version: 1.1.0 (Manifest V3)
 - Platforms: Chrome 116+, Microsoft Edge 116+
 - Price: free, no account required
 - Licence: MIT

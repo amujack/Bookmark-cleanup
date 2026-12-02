@@ -51,7 +51,7 @@ const store = { settings };
 window.chrome = {
   runtime: {
     getURL: (p) => origin + '/' + String(p).replace(/^\.?\/+/, ''),
-    getManifest: () => ({ version: '1.0.0' }),
+    getManifest: () => ({ version: '1.1.0' }),
     openOptionsPage: () => {},
     onMessage: { addListener: () => {} }
   },

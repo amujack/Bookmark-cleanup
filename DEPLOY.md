@@ -1,6 +1,6 @@
 # 部署与上线手册
 
-> 适用版本：v1.0.0 · 2026-12-02
+> 适用版本：v1.1.0 · 2026-12-02
 > 项目：Bookmark Cleanup 浏览器扩展 + 官网
 > 域名：`bookmark-cleanup.mynav.top` · 托管：Cloudflare Pages · 代码：GitHub `amujack/Bookmark-cleanup`
 
@@ -12,7 +12,7 @@
 |---|---|
 | 本地仓库 | `main` 分支，`core.autocrlf=false` + `.gitattributes`（LF 统一） |
 | 远端 | `origin` → `ssh://git@ssh.github.com:443/amujack/Bookmark-cleanup.git`（443 端口，绕开 22 封锁） |
-| GitHub 仓库 | ✅ public，已推送；`v1.0.0` 已打 tag |
+| GitHub 仓库 | ✅ public，已推送；`v1.0.0`、`v1.1.0` 已打 tag |
 | 本机网络 | `github.com:443` 直连被阻断；本机代理可用；`ssh.github.com:443` 可达 |
 | Cloudflare Pages | ✅ 已连接 Git 并部署，`https://bookmark-cleanup.mynav.top` 返回 200 |
 | 商店 | 未提交，`site.config.mjs` 里 `chromeStore` / `edgeStore` 仍为空 → 官网按钮降级为 zip 下载（这是刻意设计，避免死链） |
@@ -105,7 +105,7 @@ git log --oneline -3
 git status                              # clean
 ```
 
-> 注意：仓库里 `site/download/bookmark-cleanup-1.0.0.zip`（约 40 KB）是**要提交**的 —— 官网的「本地下载」按钮直接指向它。`.gitignore` 没有排除它。
+> 注意：仓库里 `site/download/bookmark-cleanup-1.1.0.zip`（约 40 KB）是**要提交**的 —— 官网的「本地下载」按钮直接指向它。`.gitignore` 没有排除它。
 
 ---
 
@@ -188,7 +188,7 @@ curl -sI "$BASE/terms.html"         | head -3   # 301 → /terms/
 curl -sI "$BASE/assets/css/style.css" | grep -i cache-control
 
 # zip 是否能下载且类型正确
-curl -sI "$BASE/download/bookmark-cleanup-1.0.0.zip" | grep -iE "content-type|content-length"
+curl -sI "$BASE/download/bookmark-cleanup-1.1.0.zip" | grep -iE "content-type|content-length"
 
 # 404 兜底（Pages 自动用输出目录根部的 404.html）
 curl -s -o /dev/null -w "%{http_code}\n" "$BASE/no-such-page"
@@ -277,7 +277,7 @@ curl -s $D/sitemap.xml | grep -c "<url>"
 | sitemap 条数 | 16（与页面数一致） |
 | 移动端 | 真机打开首页，导航不换行、卡片不溢出 |
 | 语言切换 | 首页点「中文」→ `/zh/`，再点回 → `/` |
-| zip 下载 | 点击后浏览器确实下载到 `bookmark-cleanup-1.0.0.zip` |
+| zip 下载 | 点击后浏览器确实下载到 `bookmark-cleanup-1.1.0.zip` |
 
 顺手做一次 `<head>` 抽查：浏览器打开页面 → 查看源代码，确认 `og:image` 是绝对地址 `https://bookmark-cleanup.mynav.top/assets/img/og-en.png`（相对地址在社交平台抓取时会失败）。
 
@@ -321,7 +321,7 @@ Pages 每次 push 非生产分支 / PR 都会生成一个预览 URL（`<hash>.bo
 ### 7.1 打包
 
 ```bash
-npm run pack      # 生成 site/download/bookmark-cleanup-1.0.0.zip
+npm run pack      # 生成 site/download/bookmark-cleanup-1.1.0.zip
 ```
 
 该脚本会排除 `tests/` 目录（商店不接受测试文件混在里面），并保持 zip 内的根目录结构（`manifest.json` 必须在 zip 根部）。
@@ -330,7 +330,7 @@ npm run pack      # 生成 site/download/bookmark-cleanup-1.0.0.zip
 
 ```bash
 python -c "
-import zipfile; z=zipfile.ZipFile('site/download/bookmark-cleanup-1.0.0.zip')
+import zipfile; z=zipfile.ZipFile('site/download/bookmark-cleanup-1.1.0.zip')
 n=z.namelist(); print(len(n),'files'); print('manifest at root:', 'manifest.json' in n); print('tests:', [x for x in n if 'test' in x] or 'none')"
 ```
 
