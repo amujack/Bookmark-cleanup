@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 — 书签清理（Bookmark Cleanup）</title>
+<meta name="description" content="书签清理读取什么、数据存在哪里、为什么你的书签不会离开浏览器。按权限逐项说明，包括可选的页面预览权限与备份文件的处理方式。">
+<link rel="canonical" href="https://bookmark-cleanup.mynav.top/zh/privacy/">
+<link rel="alternate" hreflang="en" href="https://bookmark-cleanup.mynav.top/privacy/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bookmark-cleanup.mynav.top/zh/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://bookmark-cleanup.mynav.top/privacy/">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bookmark Cleanup">
+<meta property="og:title" content="隐私政策 — 书签清理（Bookmark Cleanup）">
+<meta property="og:description" content="书签清理读取什么、数据存在哪里、为什么你的书签不会离开浏览器。按权限逐项说明，包括可选的页面预览权限与备份文件的处理方式。">
+<meta property="og:url" content="https://bookmark-cleanup.mynav.top/zh/privacy/">
+<meta property="og:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="隐私政策 — 书签清理（Bookmark Cleanup）">
+<meta name="twitter:description" content="书签清理读取什么、数据存在哪里、为什么你的书签不会离开浏览器。按权限逐项说明，包括可选的页面预览权限与备份文件的处理方式。">
+<meta name="twitter:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-zh.png">
+<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"隐私政策","description":"书签清理读取什么、数据存在哪里、为什么你的书签不会离开浏览器。按权限逐项说明，包括可选的页面预览权限与备份文件的处理方式。","url":"https://bookmark-cleanup.mynav.top/zh/privacy/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Bookmark Cleanup","url":"https://bookmark-cleanup.mynav.top/"},"dateModified":"2026-12-02"}</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到正文</a>
+<div class="lang-hint">
+  <div class="wrap">
+    <span>这个页面有中文版。</span>
+    <a href="/zh/privacy/">查看中文版</a>
+    <button type="button" aria-label="Close">✕</button>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/zh/">
+      <img src="/assets/img/icon-512.png" alt="" width="26" height="26">
+      <span>Bookmark Cleanup</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide" href="/zh/#features">功能</a>
+      <a class="nav-hide" href="/zh/#how">怎么用</a>
+      <a href="/zh/guide/">指南</a>
+      <a class="nav-hide" href="/zh/#faq">常见问题</a>
+      <a class="nav-cta" href="/download/bookmark-cleanup-1.0.0.zip">安装</a>
+      <a class="lang" href="/privacy/" hreflang="en">English</a>
+    </nav>
+  </div>
+</header><main id="main">
+  <div class="wrap">
+    <article class="article legal">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/zh/">首页</a><span>/</span>隐私政策
+      </nav>
+      <h1>隐私政策</h1>
+      <p class="updated">最后更新：2026 年 12 月 2 日</p>
+      
+<p>书签清理在设计上就保证你的书签不离开设备。本页逐项说明扩展读取什么、存储什么、以及绝不会做什么。运营方：<strong>mynav</strong>。</p>
+
+<h2>简短版</h2>
+<ul>
+  <li>没有账号、没有登录、没有会接收你书签的服务器。</li>
+  <li>书签树在你的浏览器内部处理，保存在浏览器的扩展本地存储中。</li>
+  <li>没有统计分析、没有广告标识符、没有追踪像素。</li>
+  <li>卸载扩展即删除其本地数据。</li>
+</ul>
+
+<h2>逐项权限说明</h2>
+<table>
+  <thead><tr><th>权限</th><th>为什么需要</th></tr></thead>
+  <tbody>
+    <tr><td><code>bookmarks</code></td><td>读取书签树，并在你明确确认后写回。这是产品的核心功能。</td></tr>
+    <tr><td><code>storage</code></td><td>在本地保存设置、当前清理进度和页面预览缓存。</td></tr>
+    <tr><td><code>unlimitedStorage</code></td><td>让本地预览缓存可以容纳数万条记录而不触发默认配额。</td></tr>
+    <tr><td><code>favicon</code></td><td>显示每条书签的站点图标，通过 Chrome 自带的图标缓存本地解析。</td></tr>
+    <tr><td>可选的网站访问权限</td><td>仅在你开启实时预览或封面图时申请。用于读取网页标题、描述和封面图，避免卡片是一片空白。</td></tr>
+  </tbody>
+</table>
+
+<h2>可选的网站访问权限具体做什么</h2>
+<p>在你授权后，扩展可能由你的浏览器直接请求某条书签的网址，读取其 <code>&lt;title&gt;</code>、meta 描述和 Open Graph 图片，并判断该站点是否允许被内嵌到框架中。响应内容在本地解析，只缓存提取出的标题、描述、图片地址和一个时间戳。页面正文不会被保存，也不会有任何请求经过 mynav 的服务器。</p>
+<p>你可以随时在 <code>chrome://extensions</code> → 书签清理 → 网站访问权限中撤销授权。撤销后卡片只显示站点图标和标题。</p>
+
+<h2>存了什么，存在哪</h2>
+<p>所有数据都保存在浏览器配置内的 <code>chrome.storage.local</code>：</p>
+<ul>
+  <li>设置（语言、重复识别策略、写回范围）。</li>
+  <li>当前的清理会话，这样关掉标签页不会丢失进度。</li>
+  <li>书签树的快照，用于写回后的还原。</li>
+  <li>预览元数据缓存，有上限，按最早使用优先淘汰。</li>
+</ul>
+<p>以上内容都不会被传输到任何地方。卸载扩展即删除。</p>
+
+<h2>备份文件</h2>
+<p>下载备份时，文件在你的浏览器内生成，并由浏览器保存到下载目录。它不会被上传。存在哪、什么时候删除，由你决定。</p>
+
+<h2>关于本站</h2>
+<p>本站是托管在 Cloudflare Pages 上的静态站点，不设置 Cookie，不运行统计脚本。作为提供任何网站服务的一部分，Cloudflare 会处理标准请求日志（IP、User-Agent、请求路径），详见 Cloudflare 的隐私政策。语言建议条使用 <code>localStorage</code> 记住你关闭过它，该值只留在你的设备上。</p>
+
+<h2>儿童</h2>
+<p>本扩展不面向 13 岁以下儿童，也不收集任何人的个人数据。</p>
+
+<h2>政策变更</h2>
+<p>如果本政策变更，上方的日期会同步更新。实质性变更也会写在扩展的更新说明里。</p>
+
+<h2>联系方式</h2>
+<p>隐私相关问题：<a href="mailto:support@mynav.top">support@mynav.top</a>。</p>
+
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/assets/img/icon-512.png" alt="" width="24" height="24">
+        <span>Bookmark Cleanup</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/guide/">指南</a>
+        <a href="/zh/terms/">用户协议</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <a href="https://mynav.top/" rel="noopener">mynav.top</a>
+        <a href="https://github.com/amujack/Bookmark-cleanup" rel="noopener">GitHub</a>
+        <a href="mailto:support@mynav.top">support@mynav.top</a>
+      </nav>
+    </div>
+    <p class="footer-note">一款免费的 Chrome / Edge 浏览器扩展，由 mynav 开发。 © 2026 mynav。书签清理以 MIT 许可发布。</p>
+  </div>
+</footer>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>书签清理 — 像刷短视频一样清理浏览器书签</title>
+<meta name="description" content="免费的 Chrome / Edge 扩展，像刷短视频一样清理书签。一次一张，上滑删除、下滑保留，重复链接自动识别，写回浏览器前自动备份。">
+<link rel="canonical" href="https://bookmark-cleanup.mynav.top/zh/">
+<link rel="alternate" hreflang="en" href="https://bookmark-cleanup.mynav.top/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bookmark-cleanup.mynav.top/zh/">
+<link rel="alternate" hreflang="x-default" href="https://bookmark-cleanup.mynav.top/">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bookmark Cleanup">
+<meta property="og:title" content="书签清理 — 像刷短视频一样清理浏览器书签">
+<meta property="og:description" content="免费的 Chrome / Edge 扩展，像刷短视频一样清理书签。一次一张，上滑删除、下滑保留，重复链接自动识别，写回浏览器前自动备份。">
+<meta property="og:url" content="https://bookmark-cleanup.mynav.top/zh/">
+<meta property="og:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="书签清理 — 像刷短视频一样清理浏览器书签">
+<meta name="twitter:description" content="免费的 Chrome / Edge 扩展，像刷短视频一样清理书签。一次一张，上滑删除、下滑保留，重复链接自动识别，写回浏览器前自动备份。">
+<meta name="twitter:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-zh.png">
+<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bookmark-cleanup.mynav.top/#website","url":"https://bookmark-cleanup.mynav.top/zh/","name":"Bookmark Cleanup","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"}},{"@type":"SoftwareApplication","@id":"https://bookmark-cleanup.mynav.top/#app","name":"Bookmark Cleanup","applicationCategory":"BrowserApplication","operatingSystem":"Chrome 116+, Microsoft Edge 116+","url":"https://bookmark-cleanup.mynav.top/zh/","downloadUrl":"/download/bookmark-cleanup-1.0.0.zip","softwareVersion":"1.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["刷着就清完了","重复链接雷达","按域名清理","一键改分类","写回可回滚","完全在本地"],"publisher":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"书签清理是免费的吗？","acceptedAnswer":{"@type":"Answer","text":"免费。不需要注册，没有付费版，也没有把功能锁在订阅后面。"}},{"@type":"Question","name":"清理会永久删掉我的书签吗？","acceptedAnswer":{"@type":"Answer","text":"在你写回之前不会，而写回需要你手动输入 DELETE。在那之前所有改动只存在于这一次的清理会话里，关掉标签页什么都不会发生。写回前还会自动生成备份文件。"}},{"@type":"Question","name":"Edge 能用吗？","acceptedAnswer":{"@type":"Answer","text":"能。同一份 Manifest V3 代码，同时发布在 Chrome 应用商店和 Edge 加载项。"}},{"@type":"Question","name":"清理完能反悔吗？","acceptedAnswer":{"@type":"Answer","text":"清理过程中按 Z 可以撤销最近 30 步。写回之后，可以用扩展保存的 JSON 快照还原成写回前的完全一致的结构。"}},{"@type":"Question","name":"重复链接是怎么判断的？","acceptedAnswer":{"@type":"Answer","text":"每条链接先做归一化：域名转小写、去掉 www、去掉追踪参数（utm_*、fbclid、spm、gclid 等）、剩余参数排序、去掉锚点、去掉结尾斜杠。归一化后字符串相同，就认为是同一个页面。"}},{"@type":"Question","name":"我的书签会被上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。这个扩展没有服务端。可选的页面预览是你浏览器直接去请求那个网页、读取标题和封面图，结果只存在本地。"}},{"@type":"Question","name":"能清理别的浏览器的书签吗？","acceptedAnswer":{"@type":"Answer","text":"可以。从 Firefox 或 Safari 导出 .html 文件，在这里导入、清理，再把结果写回 Chrome 或 Edge。"}},{"@type":"Question","name":"移动端书签怎么处理？","acceptedAnswer":{"@type":"Answer","text":"默认不动。它们是从手机同步过来的，覆盖之后可能让所有登录同一账号的设备书签顺序错乱。需要的话可以在写回界面手动打开开关。"}}]}]}</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到正文</a>
+<div class="lang-hint">
+  <div class="wrap">
+    <span>这个页面有中文版。</span>
+    <a href="/zh/">查看中文版</a>
+    <button type="button" aria-label="Close">✕</button>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/zh/">
+      <img src="/assets/img/icon-512.png" alt="" width="26" height="26">
+      <span>Bookmark Cleanup</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide" href="/zh/#features">功能</a>
+      <a class="nav-hide" href="/zh/#how">怎么用</a>
+      <a href="/zh/guide/">指南</a>
+      <a class="nav-hide" href="/zh/#faq">常见问题</a>
+      <a class="nav-cta" href="/download/bookmark-cleanup-1.0.0.zip">安装</a>
+      <a class="lang" href="/" hreflang="en">English</a>
+    </nav>
+  </div>
+</header><main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">免费 · Chrome 与 Edge · 无需注册</span>
+        <h1>像刷短视频一样，<br>清理你的浏览器书签。</h1>
+        <p class="lede">一次只看一条收藏，下滑保留、上滑删除。重复链接会被自动标记，在你点下确认之前，不会改动任何一条书签。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/download/bookmark-cleanup-1.0.0.zip">下载 Chrome 版</a>
+          <a class="btn btn-ghost" href="#how">看看怎么用</a>
+        </div>
+        <p class="trust"><span><i class="dot"></i>无需账号</span><span><i class="dot"></i>不上传数据</span><span><i class="dot"></i>每一步都能撤销</span></p>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar">
+          <div class="track"><i></i></div>
+          <span class="cnt">412 / 968</span>
+        </div>
+        <div class="mock-card">
+          <div class="mock-shot">
+            <div class="mock-chrome"><i></i><i></i><i></i></div>
+            <span class="sk h w70"></span>
+            <span class="sk h w45"></span>
+            <span class="sk img"></span>
+            <span class="sk s"></span>
+            <span class="sk s" style="width:82%"></span>
+          </div>
+          <div class="mock-meta">
+            <p class="t">关于「删掉书签」这件事的一点冷静说明</p>
+            <span class="d">example.com · 阅读</span>
+            <div class="mock-actions">
+              <div class="del">删除</div>
+              <div>分类</div>
+              <div class="keep">保留</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section id="problem">
+      <div class="section-head">
+        <h2>你的书签栏，其实是一座垃圾场。</h2>
+        <p>那篇文章你打算「稍后读」，那是 2019 年。你一直没清理，不是懒 —— 是浏览器自带的管理器让每一个决定都变得很贵。</p>
+      </div>
+      <div class="quotes">
+    <div class="quote"><b>2000+</b><p>用了几年浏览器，存下两千条书签很正常。但这个长度的列表，没有人会真的看第二遍。</p></div>
+    <div class="quote"><b>4 倍</b><p>同一个页面常常被存进四个不同的文件夹，代价是每次搜索都翻出一堆重复结果。</p></div>
+    <div class="quote"><b>15 秒</b><p>自带管理器处理一条大概要 15 秒：右键、删除、找文件夹、粘贴。</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="alt">
+    <div class="wrap">
+      <section id="features">
+        <div class="section-head">
+          <h2>一张卡片，四个决定。这就是全部界面。</h2>
+          <p>所有功能都只为一件事服务：把「看到了」到「处理完了」之间的距离缩短。</p>
+        </div>
+        <div class="features">
+    <article class="feature">
+      <div class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></div>
+      <h3>刷着就清完了</h3>
+      <p>一张卡一个决定。下滑保留，上滑删除，键盘和触屏手势一样可用。</p>
+    </article>
+    <article class="feature">
+      <div class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg></div>
+      <h3>重复链接雷达</h3>
+      <p>先剥掉追踪参数、www 和锚点再比对，所以 utm_source=twitter 藏不住一条重复链接。</p>
+    </article>
+    <article class="feature">
+      <div class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+      <h3>按域名清理</h3>
+      <p>看清你的域名 Top，然后一次性清掉整个站。三百条同一个论坛的收藏，就是这么处理的。</p>
+    </article>
+    <article class="feature">
+      <div class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h3l2 2h7a2 2 0 0 1 2 2v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg></div>
+      <h3>一键改分类</h3>
+      <p>在卡片里直接移到已有分类，或者新建一个。不用拖拽，不用剪切粘贴。</p>
+    </article>
+    <article class="feature">
+      <div class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>写回可回滚</h3>
+      <p>先备份，再在暂存文件夹里把新结构建好。任何一步失败，原来的书签树一根都没动。</p>
+    </article>
+    <article class="feature">
+      <div class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V8a4 4 0 0 1 8 0v2"/></svg></div>
+      <h3>完全在本地</h3>
+      <p>没有账号，没有云端，不对书签做任何统计。这个扩展根本没有能接收书签的服务器。</p>
+    </article>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="how">
+      <div class="section-head">
+        <h2>三步，一次坐下就能做完。</h2>
+        <p>大多数人第一轮的时间，大概相当于刷完一轮短视频。这本来就是设计目标。</p>
+      </div>
+      <div class="steps">
+    <div class="step">
+      <div class="num">01</div>
+      <h3>扫描或导入</h3>
+      <p>直接读取 Chrome / Edge 里已有的书签，或者导入其他浏览器导出的 .html 文件。</p>
+    </div>
+    <div class="step">
+      <div class="num">02</div>
+      <h3>刷一遍</h3>
+      <p>卡片随机出现，你不用重走自己的文件夹结构。删除、保留、改分类，全都可以撤销。</p>
+    </div>
+    <div class="step">
+      <div class="num">03</div>
+      <h3>写回</h3>
+      <p>下载备份，勾选要覆盖的文件夹，输入 DELETE，完成。也可以只导出 .html 存档。</p>
+    </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="section-head">
+        <h2>和自带管理器的区别</h2>
+        <p>自带管理器是一个文件浏览器，这里是一条决策流。</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th></th><th>Chrome 书签管理器</th><th>书签清理</th></tr></thead>
+          <tbody>
+      <tr><td>浏览方式</td><td class="no">树形列表，一次看全部</td><td class="yes">一次一张卡片</td></tr>
+      <tr><td>删除一条</td><td class="no">右键 → 删除</td><td class="yes">上滑，或按一个键</td></tr>
+      <tr><td>移到分类</td><td class="no">剪切、导航、粘贴</td><td class="yes">点一下</td></tr>
+      <tr><td>重复检测</td><td class="no">没有</td><td class="yes">自动，忽略追踪参数</td></tr>
+      <tr><td>整个域名批量清</td><td class="no">不支持</td><td class="yes">支持</td></tr>
+      <tr><td>撤销</td><td class="no">没有</td><td class="yes">30 步</td></tr>
+      <tr><td>改动前备份</td><td class="no">没有</td><td class="yes">自动生成</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="section-head">
+        <h2>安装</h2>
+        <p>两个商店是同一份代码。Manifest V3，需要 Chrome 116+ 或 Edge 116+。</p>
+      </div>
+      <div class="install-grid">
+    <div class="install">
+      <h3>Chrome 应用商店</h3>
+      <p>从 Chrome 应用商店安装，把图标固定到工具栏。</p>
+      <a class="btn btn-primary" href="/download/bookmark-cleanup-1.0.0.zip">下载 Chrome 版</a>
+      <span class="meta">v1.0.0 · Manifest V3</span>
+    </div>
+    <div class="install">
+      <h3>Edge 加载项</h3>
+      <p>完全相同的版本，从 Edge 加载项商店安装。</p>
+      <a class="btn btn-ghost" href="/download/bookmark-cleanup-1.0.0.zip">下载 Edge 版</a>
+      <span class="meta">v1.0.0 · Manifest V3</span>
+    </div>
+    <div class="install">
+      <h3>下载安装包</h3>
+      <p>解压后打开 chrome://extensions，开启开发者模式，点「加载已解压的扩展程序」。</p>
+      <a class="btn" href="/download/bookmark-cleanup-1.0.0.zip">下载 v1.0.0</a>
+      <span class="meta">v1.0.0 · Manifest V3</span>
+    </div>
+      </div>
+      <p class="trust"><span><i class="dot"></i>商店正在审核中。在正式上架之前，zip 安装包和商店版本功能完全一致。</span></p>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <h2>大家真正会问的问题</h2>
+      </div>
+      <div class="faq">
+    <details><summary>书签清理是免费的吗？</summary><p>免费。不需要注册，没有付费版，也没有把功能锁在订阅后面。</p></details>
+    <details><summary>清理会永久删掉我的书签吗？</summary><p>在你写回之前不会，而写回需要你手动输入 DELETE。在那之前所有改动只存在于这一次的清理会话里，关掉标签页什么都不会发生。写回前还会自动生成备份文件。</p></details>
+    <details><summary>Edge 能用吗？</summary><p>能。同一份 Manifest V3 代码，同时发布在 Chrome 应用商店和 Edge 加载项。</p></details>
+    <details><summary>清理完能反悔吗？</summary><p>清理过程中按 Z 可以撤销最近 30 步。写回之后，可以用扩展保存的 JSON 快照还原成写回前的完全一致的结构。</p></details>
+    <details><summary>重复链接是怎么判断的？</summary><p>每条链接先做归一化：域名转小写、去掉 www、去掉追踪参数（utm_*、fbclid、spm、gclid 等）、剩余参数排序、去掉锚点、去掉结尾斜杠。归一化后字符串相同，就认为是同一个页面。</p></details>
+    <details><summary>我的书签会被上传吗？</summary><p>不会。这个扩展没有服务端。可选的页面预览是你浏览器直接去请求那个网页、读取标题和封面图，结果只存在本地。</p></details>
+    <details><summary>能清理别的浏览器的书签吗？</summary><p>可以。从 Firefox 或 Safari 导出 .html 文件，在这里导入、清理，再把结果写回 Chrome 或 Edge。</p></details>
+    <details><summary>移动端书签怎么处理？</summary><p>默认不动。它们是从手机同步过来的，覆盖之后可能让所有登录同一账号的设备书签顺序错乱。需要的话可以在写回界面手动打开开关。</p></details>
+      </div>
+    </section>
+
+    <section id="companion">
+      <div class="companion">
+        <div>
+          <h2>清完了，给它们找个更好的家。</h2>
+          <p>书签清理负责「减法」。mynav.top 是一个可自定义的导航与搜索首页，负责把留下来的书签放到你真正会用到的地方。</p>
+        </div>
+        <a class="btn btn-dark" href="https://mynav.top/" rel="noopener">去看看 mynav.top</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/assets/img/icon-512.png" alt="" width="24" height="24">
+        <span>Bookmark Cleanup</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/guide/">指南</a>
+        <a href="/zh/terms/">用户协议</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <a href="https://mynav.top/" rel="noopener">mynav.top</a>
+        <a href="https://github.com/amujack/Bookmark-cleanup" rel="noopener">GitHub</a>
+        <a href="mailto:support@mynav.top">support@mynav.top</a>
+      </nav>
+    </div>
+    <p class="footer-note">一款免费的 Chrome / Edge 浏览器扩展，由 mynav 开发。 © 2026 mynav。书签清理以 MIT 许可发布。</p>
+  </div>
+</footer>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>

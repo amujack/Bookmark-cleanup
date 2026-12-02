@@ -1,0 +1,38 @@
+# Bookmark Cleanup
+
+> Bookmark Cleanup is a free browser extension for Chrome and Edge that lets people review and clean saved bookmarks one at a time, in a swipeable, short-video-style feed. It flags duplicate links automatically and rebuilds the browser's bookmark tree only after an explicit confirmation, with an automatic backup.
+
+## Facts
+
+- Developer: mynav
+- Website: https://bookmark-cleanup.mynav.top/
+- Repository: https://github.com/amujack/Bookmark-cleanup
+- Version: 1.0.0 (Manifest V3)
+- Platforms: Chrome 116+, Microsoft Edge 116+
+- Price: free, no account required
+- Licence: MIT
+- Contact: support@mynav.top
+- Data handling: bookmarks are processed and stored locally in the browser; nothing is uploaded to a server.
+
+## How it works
+
+1. Read bookmarks from the current browser, or import a Netscape Bookmark HTML export from any browser.
+2. Show a checkup: total bookmarks, folder count, duplicate groups, top domains, empty folders.
+3. Review cards one at a time in random order; delete, keep, or move each bookmark.
+4. Write back to the browser (bookmarks bar, other bookmarks, optional mobile bookmarks) after a backup and a typed confirmation, or export an HTML file instead.
+
+## Pages
+
+- Home (English): https://bookmark-cleanup.mynav.top/
+- Home (Chinese): https://bookmark-cleanup.mynav.top/zh/
+- Guides: https://bookmark-cleanup.mynav.top/guide/
+- How to clean up Chrome bookmarks: https://bookmark-cleanup.mynav.top/guide/how-to-clean-up-chrome-bookmarks/
+- Removing duplicate bookmarks: https://bookmark-cleanup.mynav.top/guide/remove-duplicate-bookmarks/
+- Bookmark organization methods: https://bookmark-cleanup.mynav.top/guide/bookmark-organization-methods/
+- Import and export bookmarks: https://bookmark-cleanup.mynav.top/guide/import-export-bookmarks/
+- Terms: https://bookmark-cleanup.mynav.top/terms/
+- Privacy: https://bookmark-cleanup.mynav.top/privacy/
+
+## Related
+
+mynav.top (https://mynav.top/) is a customizable start page and search hub by the same developer, intended to be used after cleaning up bookmarks.

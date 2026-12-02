@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>html-io tests</title>
+<style>
+  body { font: 14px/1.6 ui-monospace, monospace; padding: 24px; }
+  .ok { color: #0b8a63; }
+  .fail { color: #b4402f; }
+</style>
+</head>
+<body>
+<pre id="out">running…</pre>
+<script type="module">
+import { exportBookmarkHtml, parseBookmarkHtml } from '../src/shared/html-io.js';
+
+const lines = [];
+let pass = 0;
+let fail = 0;
+
+function eq(name, actual, expected) {
+  const a = JSON.stringify(actual);
+  const e = JSON.stringify(expected);
+  if (a === e) {
+    pass += 1;
+    lines.push(`ok   ${name}`);
+  } else {
+    fail += 1;
+    lines.push(`FAIL ${name}\n     got ${a}\n     want ${e}`);
+  }
+}
+
+const sample = [
+  { id: 'a', title: 'Alpha', url: 'https://example.com/a', path: [], rootId: '1', dateAdded: 1700000000000 },
+  { id: 'b', title: 'Beta & <Co>', url: 'https://example.com/b?x=1&y=2', path: ['Work'], rootId: '1', dateAdded: 1700000100000 },
+  { id: 'c', title: 'Gamma', url: 'https://example.com/c', path: ['Work', 'Deep'], rootId: '1', dateAdded: 1700000200000 },
+  { id: 'd', title: 'Delta', url: 'https://other.org/d', path: ['Reading'], rootId: '2', dateAdded: 1700000300000 }
+];
+
+const html = exportBookmarkHtml(sample);
+eq('export starts with the netscape doctype', html.startsWith('<!DOCTYPE NETSCAPE-Bookmark-file-1>'), true);
+
+const round = parseBookmarkHtml(html);
+eq('roundtrip keeps every bookmark', round.items.length, 4);
+eq('roundtrip keeps urls', round.items.map((i) => i.url).sort(), sample.map((i) => i.url).sort());
+eq('roundtrip keeps titles incl. entities', round.items.find((i) => i.title.startsWith('Beta')).title, 'Beta & <Co>');
+eq('roundtrip keeps nested paths', round.items.find((i) => i.title === 'Gamma').path, ['Work', 'Deep']);
+eq('roundtrip keeps folder count', round.folders.length, 3);
+
+const chromeStyle = `<!DOCTYPE NETSCAPE-Bookmark-file-1>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
+<TITLE>Bookmarks</TITLE>
+<H1>Bookmarks</H1>
+<DL><p>
+    <DT><H3 ADD_DATE="1700000000" PERSONAL_TOOLBAR_FOLDER="true">Bookmarks bar</H3>
+    <DL><p>
+        <DT><A HREF="https://a.example/" ADD_DATE="1700000000">A</A>
+        <DT><H3>Tech</H3>
+        <DL><p>
+            <DT><A HREF="https://b.example/" ADD_DATE="1700000001">B</A>
+        </DL><p>
+    </DL><p>
+    <DT><H3>Other bookmarks</H3>
+    <DL><p>
+        <DT><A HREF="https://c.example/" ADD_DATE="1700000002">C</A>
+    </DL><p>
+</DL><p>`;
+
+const parsed = parseBookmarkHtml(chromeStyle);
+eq('chrome export: 3 bookmarks', parsed.items.length, 3);
+eq('chrome export: bar bookmarks go to root 1', parsed.items.filter((i) => i.rootId === '1').length, 2);
+eq('chrome export: other bookmarks go to root 2', parsed.items.filter((i) => i.rootId === '2').length, 1);
+eq('chrome export: "Bookmarks bar" is not a folder', parsed.folders.some((f) => /bookmarks bar/i.test(f.title)), false);
+eq('chrome export: nested folder preserved', parsed.items.find((i) => i.title === 'B').path, ['Tech']);
+
+const junk = parseBookmarkHtml('<html><body><p>not a bookmark file</p></body></html>');
+eq('non-bookmark html yields nothing', junk.items.length, 0);
+
+document.querySelector('#out').innerHTML =
+  lines.map((l) => (l.startsWith('FAIL') ? `<span class="fail">${l}</span>` : `<span class="ok">${l}</span>`)).join('\n') +
+  `\n\n${pass} passed, ${fail} failed`;
+document.title = fail === 0 ? `PASS ${pass}` : `FAIL ${fail}`;
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import and Export Bookmarks Between Browsers</title>
+<meta name="description" content="How bookmark export files work, where each browser hides the option, what survives a transfer, and the encoding problem that mangles non-English titles.">
+<link rel="canonical" href="https://bookmark-cleanup.mynav.top/guide/import-export-bookmarks/">
+<link rel="alternate" hreflang="en" href="https://bookmark-cleanup.mynav.top/guide/import-export-bookmarks/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bookmark-cleanup.mynav.top/zh/guide/import-export-bookmarks/">
+<link rel="alternate" hreflang="x-default" href="https://bookmark-cleanup.mynav.top/guide/import-export-bookmarks/">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bookmark Cleanup">
+<meta property="og:title" content="Import and Export Bookmarks Between Browsers">
+<meta property="og:description" content="How bookmark export files work, where each browser hides the option, what survives a transfer, and the encoding problem that mangles non-English titles.">
+<meta property="og:url" content="https://bookmark-cleanup.mynav.top/guide/import-export-bookmarks/">
+<meta property="og:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Import and Export Bookmarks Between Browsers">
+<meta name="twitter:description" content="How bookmark export files work, where each browser hides the option, what survives a transfer, and the encoding problem that mangles non-English titles.">
+<meta name="twitter:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-en.png">
+<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Import and export bookmarks between browsers","description":"How bookmark export files work, where each browser hides the option, what survives a transfer, and the encoding problem that mangles non-English titles.","inLanguage":"en","mainEntityOfPage":"https://bookmark-cleanup.mynav.top/guide/import-export-bookmarks/","author":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"},"publisher":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"},"dateModified":"2026-12-02","datePublished":"2026-12-02","image":"https://bookmark-cleanup.mynav.top/assets/img/og-en.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bookmark-cleanup.mynav.top/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://bookmark-cleanup.mynav.top/guide/"},{"@type":"ListItem","position":3,"name":"Import and export bookmarks between browsers","item":"https://bookmark-cleanup.mynav.top/guide/import-export-bookmarks/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What file format do browsers use for bookmarks?","acceptedAnswer":{"@type":"Answer","text":"Netscape Bookmark File Format — an HTML file with a DOCTYPE of NETSCAPE-Bookmark-file-1 and a nested definition list of folders and links. Every major browser reads and writes it."}},{"@type":"Question","name":"Will importing bookmarks overwrite what I already have?","acceptedAnswer":{"@type":"Answer","text":"No. Import is additive — it merges the file into your existing tree, which is exactly why duplicates appear. Use a clean file, or clean afterwards."}},{"@type":"Question","name":"Why are my bookmark folder names in a different language after import?","acceptedAnswer":{"@type":"Answer","text":"Chrome and Edge localise the top-level folder names (\"Bookmarks bar\" / \"Other bookmarks\"). After a cross-language import you may end up with both language versions of the same root folder."}}]}]}</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<div class="lang-hint">
+  <div class="wrap">
+    <span>A Chinese version of this page is available.</span>
+    <a href="/zh/guide/import-export-bookmarks/">查看中文版</a>
+    <button type="button" aria-label="Close">✕</button>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/">
+      <img src="/assets/img/icon-512.png" alt="" width="26" height="26">
+      <span>Bookmark Cleanup</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide" href="/#features">Features</a>
+      <a class="nav-hide" href="/#how">How it works</a>
+      <a href="/guide/">Guides</a>
+      <a class="nav-hide" href="/#faq">FAQ</a>
+      <a class="nav-cta" href="/download/bookmark-cleanup-1.0.0.zip">Install</a>
+      <a class="lang" href="/zh/guide/import-export-bookmarks/" hreflang="zh-Hans">中文</a>
+    </nav>
+  </div>
+</header><main id="main">
+  <div class="wrap">
+    <article class="article">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/guide/">Guides</a><span>/</span>Import and export bookmarks between browsers
+      </nav>
+      <h1>Import and export bookmarks between browsers</h1>
+      <div class="meta"><span>mynav</span><span>Last updated: 2 December 2026</span></div>
+      <p class="summary">Every major browser imports and exports bookmarks as a Netscape Bookmark HTML file — a nested definition list of links and folders. Export from the source browser, import into the target, and expect folder structure to survive while favicons, tags and visit history do not.</p>
+      <div class="prose">
+
+<p>Bookmark portability runs on a file format from 1996. It is called <em>Netscape Bookmark File Format</em>, it has no specification beyond an informal description, and it is the only thing every browser agrees on.</p>
+<p>Knowing its shape explains most transfer problems before they happen.</p>
+
+<h2>Where the option lives in each browser</h2>
+<table>
+  <thead><tr><th>Browser</th><th>Export</th><th>Import</th></tr></thead>
+  <tbody>
+    <tr><td>Chrome</td><td>Bookmark Manager → ⋮ → Export bookmarks</td><td>Bookmark Manager → ⋮ → Import bookmarks</td></tr>
+    <tr><td>Edge</td><td>Favorites → ⋯ → Export favourites</td><td>Favorites → ⋯ → Import favourites</td></tr>
+    <tr><td>Firefox</td><td>Library → Import and Backup → Export Bookmarks to HTML</td><td>Library → Import and Backup → Import Bookmarks from HTML</td></tr>
+    <tr><td>Safari</td><td>File → Export → Bookmarks…</td><td>File → Import From → Bookmarks.html</td></tr>
+  </tbody>
+</table>
+<p>Chrome and Edge both write a file named <code>bookmarks_YYYY_MM_DD.html</code> into your Downloads folder.</p>
+
+<h2>What the file actually contains</h2>
+<pre><code>&lt;!DOCTYPE NETSCAPE-Bookmark-file-1&gt;
+&lt;META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8"&gt;
+&lt;TITLE&gt;Bookmarks&lt;/TITLE&gt;
+&lt;H1&gt;Bookmarks&lt;/H1&gt;
+&lt;DL&gt;&lt;p&gt;
+    &lt;DT&gt;&lt;H3&gt;Work&lt;/H3&gt;
+    &lt;DL&gt;&lt;p&gt;
+        &lt;DT&gt;&lt;A HREF="https://example.com/post" ADD_DATE="1700000000"&gt;A post&lt;/A&gt;
+    &lt;/DL&gt;&lt;p&gt;
+&lt;/DL&gt;&lt;p&gt;</code></pre>
+<p>That is the whole format: a <code>&lt;DL&gt;</code> list of <code>&lt;DT&gt;</code> entries, where each entry is either an <code>&lt;H3&gt;</code> folder (followed by a nested <code>&lt;DL&gt;</code>) or an <code>&lt;A&gt;</code> link. <code>ADD_DATE</code> is a Unix timestamp in seconds.</p>
+
+<h2>What survives a transfer</h2>
+<table>
+  <thead><tr><th>Data</th><th>Survives</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>URLs</td><td class="yes">Yes</td><td>The only thing that really matters</td></tr>
+    <tr><td>Folder structure</td><td class="yes">Yes</td><td>Nesting is preserved, including empty folders</td></tr>
+    <tr><td>Titles</td><td class="yes">Yes</td><td>As stored, including auto-generated ones</td></tr>
+    <tr><td>Add dates</td><td class="yes">Usually</td><td>Some exporters drop <code>ADD_DATE</code></td></tr>
+    <tr><td>Favicons</td><td class="no">No</td><td>Refetched by the target browser</td></tr>
+    <tr><td>Tags / keywords</td><td class="no">No</td><td>Not part of the format</td></tr>
+    <tr><td>Visit history</td><td class="no">No</td><td>Lives in a separate database</td></tr>
+    <tr><td>Bookmark bar vs other</td><td class="no">Sort of</td><td>Depends on the folder names the exporter used</td></tr>
+  </tbody>
+</table>
+
+<h2>The encoding problem</h2>
+<p>The file declares UTF-8. Not every exporter honours that. If your titles contain Chinese, Japanese or Korean text and the file was produced by an older tool, the target browser may show <code>?????</code> or mojibake.</p>
+<p>Two fixes, in order of preference:</p>
+<ul>
+  <li>Re-export from the source browser with a current version. This solves it almost every time.</li>
+  <li>If the file is stuck, decode it as GBK (for Simplified Chinese) or Shift-JIS (for Japanese) and re-save as UTF-8 before importing. A capable importer will also try a fallback decoder when it sees replacement characters.</li>
+</ul>
+
+<h2>Why imports create duplicates</h2>
+<p>Importing is additive. Chrome does not check whether a bookmark is already present — it appends the file's contents to your existing tree. Import the same file twice and everything doubles.</p>
+<p>The reliable sequence is: <strong>clean before importing, not after.</strong> Merge duplicates in the file's source, or import into a fresh profile, review, then export the cleaned result.</p>
+
+<div class="callout"><p><strong>A safer migration path:</strong> export from the old browser → import into a spare Chrome profile → clean it there → export again → import that clean file into your main profile. One clean import beats two messy ones.</p></div>
+
+<h2>Exporting as a backup, not just a transfer</h2>
+<p>An HTML export is a snapshot of URLs and folders. It is not a backup of your browsing state, and it does not include tab groups, open sessions or history.</p>
+<p>Before any bulk edit of your bookmarks, take both: an HTML export for portability, and a JSON snapshot from the tool doing the edit for an exact restore. The HTML is for other browsers; the JSON is for going back.</p>
+
+      </div>
+
+      <div class="faq">
+    <details><summary>What file format do browsers use for bookmarks?</summary><p>Netscape Bookmark File Format — an HTML file with a DOCTYPE of NETSCAPE-Bookmark-file-1 and a nested definition list of folders and links. Every major browser reads and writes it.</p></details>
+    <details><summary>Will importing bookmarks overwrite what I already have?</summary><p>No. Import is additive — it merges the file into your existing tree, which is exactly why duplicates appear. Use a clean file, or clean afterwards.</p></details>
+    <details><summary>Why are my bookmark folder names in a different language after import?</summary><p>Chrome and Edge localise the top-level folder names (&quot;Bookmarks bar&quot; / &quot;Other bookmarks&quot;). After a cross-language import you may end up with both language versions of the same root folder.</p></details>
+      </div>
+
+      <div class="cta-box">
+        <h2>Import, review, export clean</h2>
+        <p>Bring in an HTML file from any browser, clean it card by card, then write it back or export it again.</p>
+        <a class="btn btn-primary" href="/download/bookmark-cleanup-1.0.0.zip">Download for Chrome</a>
+      </div>
+
+      <div class="related">
+        <h2>Keep reading</h2>
+        <ul>
+      <li><a href="/guide/how-to-clean-up-chrome-bookmarks/"><b>How to clean up Chrome bookmarks</b><span>A step-by-step guide to cleaning up Chrome bookmarks: the manual Bookmark Manager route, and a faster card-by-card review. Includes how many bookmarks to keep.</span></a></li>
+      <li><a href="/guide/remove-duplicate-bookmarks/"><b>How to remove duplicate bookmarks</b><span>Why duplicate bookmarks appear, what actually counts as a duplicate, and three ways to merge them — including which copy to keep when they differ.</span></a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/assets/img/icon-512.png" alt="" width="24" height="24">
+        <span>Bookmark Cleanup</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/guide/">Guides</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://mynav.top/" rel="noopener">mynav.top</a>
+        <a href="https://github.com/amujack/Bookmark-cleanup" rel="noopener">GitHub</a>
+        <a href="mailto:support@mynav.top">support@mynav.top</a>
+      </nav>
+    </div>
+    <p class="footer-note">A free browser extension for Chrome and Edge, built by mynav. © 2026 mynav. Bookmark Cleanup is released under the MIT Licence.</p>
+  </div>
+</footer>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>

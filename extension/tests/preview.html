@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookmark Cleanup — UI preview</title>
+<link rel="icon" href="../assets/icons/icon-32.png">
+<link rel="stylesheet" href="../src/app/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <img src="../assets/icons/icon-32.png" alt="" width="22" height="22">
+      <span data-i18n="app.name">Bookmark Cleanup</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-ghost" id="btnLang" title="Language">EN / 中文</button>
+      <button class="btn-ghost" id="btnSettings" data-i18n="common.settings">Settings</button>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" hidden>
+    <span id="bannerText"></span>
+    <button class="btn-mini" id="bannerRestore" data-i18n="write.restore">Restore</button>
+    <button class="btn-mini ghost" id="bannerClose" aria-label="Close">✕</button>
+  </div>
+
+  <main id="main">
+
+    <section class="screen" id="screen-welcome" data-screen>
+      <div class="intro">
+        <h1 data-i18n="welcome.title"></h1>
+        <p data-i18n="welcome.sub"></p>
+      </div>
+
+      <div class="choice-grid">
+        <button class="choice" id="btnScan">
+          <span class="choice-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M6 4h9l4 4v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/>
+              <path d="M14 4v5h5"/><path d="M9 13h6M9 17h4"/>
+            </svg>
+          </span>
+          <span class="choice-title" data-i18n="welcome.browser.title">This browser</span>
+          <span class="choice-desc" id="browserDesc"></span>
+          <span class="choice-cta" data-i18n="welcome.browser.btn">Scan bookmarks</span>
+        </button>
+
+        <button class="choice" id="btnImport">
+          <span class="choice-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>
+            </svg>
+          </span>
+          <span class="choice-title" data-i18n="welcome.html.title">Import a file</span>
+          <span class="choice-desc" data-i18n="welcome.html.desc"></span>
+          <span class="choice-cta" data-i18n="welcome.html.btn">Choose file</span>
+        </button>
+      </div>
+
+      <input type="file" id="fileInput" accept=".html,.htm,text/html" hidden>
+
+      <button class="resume" id="btnResume" hidden></button>
+
+      <p class="privacy" data-i18n="welcome.privacy">Bookmarks never leave your device.</p>
+    </section>
+
+    <section class="screen" id="screen-report" data-screen hidden>
+      <div class="head">
+        <h1 data-i18n="report.title">Bookmark checkup</h1>
+        <p data-i18n="report.sub"></p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="stTotal">0</b><span data-i18n="report.total"></span></div>
+        <div class="stat"><b id="stFolders">0</b><span data-i18n="report.folders"></span></div>
+        <div class="stat accent"><b id="stDupes">0</b><span data-i18n="report.dupGroups"></span></div>
+        <div class="stat"><b id="stDomains">0</b><span data-i18n="report.domains"></span></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 data-i18n="report.dupGroups">Duplicate groups</h2>
+          <button class="btn btn-sm" id="btnDedupe" data-i18n="report.dedupe">Merge duplicates</button>
+        </div>
+        <p class="muted" id="dupeText"></p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2 data-i18n="report.topDomains">Top domains</h2></div>
+        <ul class="domains" id="domainList"></ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 data-i18n="report.empty">Empty folders</h2>
+          <button class="btn btn-sm" id="btnCleanEmpty" data-i18n="report.clean">Clean empty folders</button>
+        </div>
+        <p class="muted" id="emptyText"></p>
+      </div>
+
+      <div class="bottom-bar">
+        <span class="scope-label" id="scopeLabel"></span>
+        <button class="btn btn-primary big" id="btnStart" data-i18n="report.start">Start cleaning</button>
+        <span class="muted small" data-i18n="report.startHint"></span>
+      </div>
+    </section>
+
+    <section class="screen screen-swipe" id="screen-swipe" data-screen hidden>
+      <div class="swipe-bar">
+        <button class="btn-ghost" id="btnSwipeBack" aria-label="Back">←</button>
+        <div class="progress">
+          <div class="track"><i id="progFill"></i></div>
+          <span id="progText"></span>
+        </div>
+        <span class="pill" id="delPill"></span>
+        <button class="btn-ghost" id="btnUndo" data-i18n="swipe.undo">Undo</button>
+      </div>
+
+      <div class="stage" id="stage">
+        <article class="card" id="card">
+          <div class="preview" id="preview">
+            <div class="poster" id="poster">
+              <span class="poster-letter" id="posterLetter"></span>
+            </div>
+            <img class="poster-img" id="posterImg" alt="" hidden>
+            <iframe id="frame" class="frame" hidden title="preview"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+              referrerpolicy="no-referrer"></iframe>
+            <div class="frame-state" id="frameState" hidden></div>
+          </div>
+          <div class="meta">
+            <h2 id="cardTitle"></h2>
+            <div class="meta-row">
+              <img class="fav" id="cardFav" alt="" width="16" height="16">
+              <span id="cardDomain"></span>
+              <span class="sep">·</span>
+              <span id="cardFolder"></span>
+            </div>
+            <p class="desc" id="cardDesc"></p>
+            <div class="chips" id="cardChips"></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="controls">
+        <button class="act act-delete" id="btnDelete">
+          <span class="act-key">↑</span><span data-i18n="swipe.delete">Delete</span>
+        </button>
+        <button class="act" id="btnMove">
+          <span class="act-key">C</span><span data-i18n="swipe.category">Move</span>
+        </button>
+        <button class="act act-keep" id="btnKeep">
+          <span class="act-key">↓</span><span data-i18n="swipe.keep">Keep</span>
+        </button>
+      </div>
+      <p class="hint" data-i18n="swipe.hint"></p>
+
+      <div class="round-end" id="roundEnd" hidden>
+        <h2 data-i18n="swipe.empty">Nothing left in this round.</h2>
+        <div class="round-stats" id="roundStats"></div>
+        <button class="btn btn-primary" id="btnFinish" data-i18n="swipe.finish">Review and write back</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-write" data-screen hidden>
+      <h1 id="writeTitle"></h1>
+      <p class="muted" data-i18n="write.sub"></p>
+
+      <div class="panel">
+        <h2 data-i18n="write.scopeTitle">Folders to overwrite</h2>
+        <label class="check"><input type="checkbox" id="scopeBar"><span data-i18n="write.scopeBar">Bookmarks bar</span></label>
+        <label class="check"><input type="checkbox" id="scopeOther"><span data-i18n="write.scopeOther">Other bookmarks</span></label>
+        <label class="check"><input type="checkbox" id="scopeMobile"><span data-i18n="write.scopeMobile">Mobile bookmarks</span></label>
+        <p class="warn small" id="mobileWarn" hidden data-i18n="write.scopeMobileWarn"></p>
+      </div>
+
+      <div class="panel">
+        <h2 data-i18n="write.backupTitle">Backup first</h2>
+        <p class="muted small" data-i18n="write.backupDesc"></p>
+        <div class="row tight">
+          <button class="btn" id="btnBackup" data-i18n="write.backupBtn">Download backup</button>
+          <span class="ok small" id="backupState"></span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2 id="writeSummary"></h2></div>
+        <label class="field">
+          <span id="confirmLabel"></span>
+          <input id="confirmInput" type="text" autocomplete="off" spellcheck="false">
+        </label>
+        <button class="btn btn-danger wide" id="btnWrite" disabled data-i18n="write.btn">Overwrite bookmarks</button>
+        <div class="progress-line" id="writeProgress" hidden>
+          <div class="track"><i id="writeFill"></i></div>
+          <span id="writeProgressText"></span>
+        </div>
+      </div>
+
+      <div class="row tight">
+        <button class="btn btn-ghost" id="btnExport" data-i18n="write.export">Export as HTML instead</button>
+        <button class="btn btn-ghost" id="btnRestore" data-i18n="write.restore">Restore from snapshot</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-done" data-screen hidden>
+      <h1 data-i18n="done.title">Cleaned up.</h1>
+
+      <div class="compare">
+        <div class="cmp"><span class="muted small" data-i18n="done.before">Before</span><b id="doneBefore">0</b></div>
+        <div class="cmp-arrow">→</div>
+        <div class="cmp"><span class="muted small" data-i18n="done.after">After</span><b id="doneAfter">0</b></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="doneDeleted">0</b><span data-i18n="done.deleted">Removed</span></div>
+        <div class="stat"><b id="doneMoved">0</b><span data-i18n="done.moved">Moved</span></div>
+        <div class="stat"><b id="doneDeduped">0</b><span data-i18n="done.deduped">Duplicates merged</span></div>
+      </div>
+
+      <div class="promo">
+        <h2 data-i18n="done.promoTitle">Now give them a better home.</h2>
+        <p data-i18n="done.promoDesc"></p>
+        <a class="btn btn-primary" href="https://mynav.top/" target="_blank" rel="noopener" data-i18n="done.promoBtn">Try mynav.top</a>
+      </div>
+
+      <div class="row tight">
+        <button class="btn" id="btnAgain" data-i18n="done.again">Another round</button>
+        <button class="btn btn-ghost" id="btnDoneExport" data-i18n="done.export">Export HTML</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2 data-i18n="cat.title">Move to folder</h2>
+      <button class="btn-ghost" id="sheetClose" aria-label="Close">✕</button>
+    </div>
+    <input id="sheetSearch" type="search" data-i18n-attr="placeholder:cat.search">
+    <div class="folder-list" id="folderList"></div>
+    <div class="new-folder">
+      <input id="newFolderName" data-i18n-attr="placeholder:cat.newPlaceholder">
+      <button class="btn btn-primary" id="btnNewFolder" data-i18n="cat.create">Create &amp; move</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+
+<script type="module">
+// Test-only stub: fakes chrome.* so the real UI can be rendered outside the browser test.
+window.addEventListener('error', (e) => { document.title = 'ERR: ' + e.message; });
+window.addEventListener('unhandledrejection', (e) => { document.title = 'REJ: ' + (e.reason && e.reason.message || e.reason); });
+
+const tree = { id: '0', title: '', children: [
+  { id: '1', title: 'Bookmarks bar', children: [
+    { id: '10', title: 'Work', children: [
+      { id: '101', url: 'https://stripe.com/docs/api', title: 'Stripe API reference', dateAdded: 1650000000000 },
+      { id: '102', url: 'https://developer.mozilla.org/en-US/docs/Web/API/URL', title: 'URL — MDN Web Docs', dateAdded: 1652000000000 },
+      { id: '103', url: 'https://web.dev/articles/inp', title: 'Interaction to Next Paint (INP)', dateAdded: 1654000000000 }
+    ]},
+    { id: '11', title: 'Design', children: [
+      { id: '111', url: 'https://www.figma.com/blog/design-systems/', title: 'Design systems, when they work', dateAdded: 1660000000000 },
+      { id: '112', url: 'https://type-scale.com/', title: 'Type Scale — a visual calculator', dateAdded: 1662000000000 }
+    ]},
+    { id: '12', url: 'https://news.ycombinator.com/', title: 'Hacker News', dateAdded: 1664000000000 },
+    { id: '13', url: 'https://www.zhihu.com/question/123456', title: '如何评价浏览器书签管理？', dateAdded: 1666000000000 },
+    { id: '14', url: 'https://www.zhihu.com/question/123456?utm_source=wechat', title: '如何评价浏览器书签管理？', dateAdded: 1667000000000 },
+    { id: '15', url: 'https://github.com/microsoft/playwright', title: 'microsoft/playwright: Browser automation', dateAdded: 1668000000000 }
+  ]},
+  { id: '2', title: 'Other bookmarks', children: [
+    { id: '20', title: 'Reading', children: [
+      { id: '201', url: 'https://paulgraham.com/greatwork.html', title: 'How to do great work', dateAdded: 1670000000000 },
+      { id: '202', url: 'https://longreads.com/2023/01/01/the-quiet-web/', title: 'The quiet web', dateAdded: 1671000000000 }
+    ]},
+    { id: '21', title: 'Empty folder', children: [] }
+  ]},
+  { id: '3', title: 'Mobile bookmarks', children: [] }
+]};
+
+const flat = new Map();
+const index = (node, path) => {
+  flat.set(node.id, node);
+  for (const child of node.children || []) index(child, path);
+};
+index(tree, []);
+
+const settings = { locale: 'en', dedupe: 'smart', keep: 'oldest', preview: true, autoFrame: false, scope: { bar: true, other: true, mobile: false } };
+const store = { settings };
+
+window.chrome = {
+  runtime: {
+    getURL: (p) => origin + '/' + String(p).replace(/^\.?\/+/, ''),
+    getManifest: () => ({ version: '1.0.0' }),
+    openOptionsPage: () => {},
+    onMessage: { addListener: () => {} }
+  },
+  storage: { local: {
+    get: async (k) => (typeof k === 'string' ? { [k]: store[k] } : { ...store }),
+    set: async (o) => Object.assign(store, o),
+    remove: async (k) => { (Array.isArray(k) ? k : [k]).forEach((x) => delete store[x]); }
+  }},
+  permissions: { contains: async () => false, request: async () => false },
+  tabs: { create: () => {} },
+  bookmarks: {
+    getTree: async () => [JSON.parse(JSON.stringify(tree))],
+    getChildren: async (id) => (flat.get(id)?.children || []).map((c) => ({ ...c, children: undefined }))
+  }
+};
+</script>
+<script type="module">
+const params = new URLSearchParams(location.search);
+const target = params.get('screen');
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const until = async (fn, tries = 120) => {
+  for (let i = 0; i < tries; i += 1) {
+    if (fn()) return true;
+    await wait(50);
+  }
+  return false;
+};
+
+const ready = await until(() => (document.querySelector('#browserDesc') || {}).textContent?.length > 0);
+if (!ready) document.title = 'BOOT TIMEOUT';
+
+if (target === 'report') {
+  document.querySelector('#btnScan').click();
+  await until(() => !document.querySelector('#screen-report').hidden);
+} else if (target === 'swipe') {
+  document.querySelector('#btnScan').click();
+  await until(() => !document.querySelector('#screen-report').hidden);
+  document.querySelector('#btnStart').click();
+  await until(() => !document.querySelector('#screen-swipe').hidden);
+} else if (target === 'write') {
+  document.querySelector('#btnScan').click();
+  await until(() => !document.querySelector('#screen-report').hidden);
+  document.querySelector('#btnStart').click();
+  await until(() => !document.querySelector('#screen-swipe').hidden);
+  for (let i = 0; i < 3; i += 1) {
+    document.querySelector('#btnDelete').click();
+    await wait(300);
+  }
+  await until(() => !document.querySelector('#roundEnd').hidden);
+  document.querySelector('#btnSwipeBack').click();
+  await until(() => !document.querySelector('#screen-report').hidden);
+  document.querySelector('#btnStart').click();
+  await until(() => !document.querySelector('#screen-swipe').hidden);
+  await until(() => !document.querySelector('#roundEnd').hidden, 400);
+  document.querySelector('#btnFinish').click();
+  await until(() => !document.querySelector('#screen-write').hidden);
+}
+</script><script type="module" src="../src/app/app.js"></script>
+</body>
+</html>

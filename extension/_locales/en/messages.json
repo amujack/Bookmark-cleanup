@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Bookmark Cleanup",
+    "description": "Extension name"
+  },
+  "extDesc": {
+    "message": "Clean up your bookmarks like scrolling short videos. One bookmark at a time — delete or keep, with automatic duplicate detection and safe write-back.",
+    "description": "Extension description"
+  }
+}

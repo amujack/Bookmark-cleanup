@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookmark Cleanup — Settings</title>
+<link rel="icon" href="../../assets/icons/icon-32.png">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="../../assets/icons/icon-32.png" alt="" width="24" height="24">
+    <h1 data-i18n="opt.title">Settings</h1>
+  </header>
+
+  <section class="card">
+    <h2 data-i18n="opt.lang">Language</h2>
+    <p class="hint" data-i18n="opt.langDesc"></p>
+    <div class="seg" id="langSeg">
+      <button data-lang="en">English</button>
+      <button data-lang="zh">中文</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="opt.dedupe">Duplicate detection</h2>
+    <label class="radio"><input type="radio" name="dedupe" value="smart"><span data-i18n="opt.dedupeSmart"></span></label>
+    <label class="radio"><input type="radio" name="dedupe" value="strict"><span data-i18n="opt.dedupeStrict"></span></label>
+
+    <h2 class="mt" data-i18n="opt.keep">Which duplicate to keep</h2>
+    <select id="keepSelect">
+      <option value="oldest" data-i18n="opt.keepOldest"></option>
+      <option value="deepest" data-i18n="opt.keepDeepest"></option>
+      <option value="longest" data-i18n="opt.keepLongest"></option>
+    </select>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="opt.preview">Live preview</h2>
+    <p class="hint" data-i18n="opt.previewDesc"></p>
+    <label class="check"><input type="checkbox" id="previewToggle"><span data-i18n="opt.preview">Live preview</span></label>
+    <div class="row">
+      <button class="btn" id="btnPermission" data-i18n="opt.previewGrant">Allow page previews</button>
+      <span class="ok small" id="permState"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="opt.writeScope">Default write-back scope</h2>
+    <label class="check"><input type="checkbox" id="scopeBar"><span data-i18n="write.scopeBar"></span></label>
+    <label class="check"><input type="checkbox" id="scopeOther"><span data-i18n="write.scopeOther"></span></label>
+    <label class="check"><input type="checkbox" id="scopeMobile"><span data-i18n="write.scopeMobile"></span></label>
+    <p class="warn small" id="mobileWarn" hidden data-i18n="write.scopeMobileWarn"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="opt.about">About</h2>
+    <p class="hint">
+      <span data-i18n="opt.version"></span>: <span id="version">1.0.0</span><br>
+      <span data-i18n="opt.contact"></span>:
+      <a href="mailto:support@mynav.top">support@mynav.top</a><br>
+      <a href="https://bookmark-cleanup.mynav.top/" target="_blank" rel="noopener">bookmark-cleanup.mynav.top</a>
+    </p>
+    <div class="row">
+      <button class="btn danger" id="btnReset" data-i18n="opt.reset">Erase all local data</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何清理 Chrome 书签（两种真正能做完的方法）</title>
+<meta name="description" content="一步一步清理 Chrome 书签：自带书签管理器的手动路线，以及更快的逐张卡片清理。附「多少条书签算合理」的判断标准与每月维持节奏。">
+<link rel="canonical" href="https://bookmark-cleanup.mynav.top/zh/guide/how-to-clean-up-chrome-bookmarks/">
+<link rel="alternate" hreflang="en" href="https://bookmark-cleanup.mynav.top/guide/how-to-clean-up-chrome-bookmarks/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bookmark-cleanup.mynav.top/zh/guide/how-to-clean-up-chrome-bookmarks/">
+<link rel="alternate" hreflang="x-default" href="https://bookmark-cleanup.mynav.top/guide/how-to-clean-up-chrome-bookmarks/">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bookmark Cleanup">
+<meta property="og:title" content="如何清理 Chrome 书签（两种真正能做完的方法）">
+<meta property="og:description" content="一步一步清理 Chrome 书签：自带书签管理器的手动路线，以及更快的逐张卡片清理。附「多少条书签算合理」的判断标准与每月维持节奏。">
+<meta property="og:url" content="https://bookmark-cleanup.mynav.top/zh/guide/how-to-clean-up-chrome-bookmarks/">
+<meta property="og:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何清理 Chrome 书签（两种真正能做完的方法）">
+<meta name="twitter:description" content="一步一步清理 Chrome 书签：自带书签管理器的手动路线，以及更快的逐张卡片清理。附「多少条书签算合理」的判断标准与每月维持节奏。">
+<meta name="twitter:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-zh.png">
+<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"如何清理 Chrome 书签","description":"一步一步清理 Chrome 书签：自带书签管理器的手动路线，以及更快的逐张卡片清理。附「多少条书签算合理」的判断标准与每月维持节奏。","inLanguage":"zh-CN","mainEntityOfPage":"https://bookmark-cleanup.mynav.top/zh/guide/how-to-clean-up-chrome-bookmarks/","author":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"},"publisher":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"},"dateModified":"2026-12-02","datePublished":"2026-12-02","image":"https://bookmark-cleanup.mynav.top/assets/img/og-zh.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://bookmark-cleanup.mynav.top/zh/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://bookmark-cleanup.mynav.top/zh/guide/"},{"@type":"ListItem","position":3,"name":"如何清理 Chrome 书签","item":"https://bookmark-cleanup.mynav.top/zh/guide/how-to-clean-up-chrome-bookmarks/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Chrome 的书签管理器在哪？","acceptedAnswer":{"@type":"Answer","text":"Windows / Linux 按 Ctrl+Shift+O，Mac 按 Cmd+Option+B。也可以从右上角三个点 → 书签 → 书签管理器进入。"}},{"@type":"Question","name":"删除书签会把网站删掉吗？","acceptedAnswer":{"@type":"Answer","text":"不会。书签只是保存在浏览器配置里的一个快捷方式，删除它对网站本身没有任何影响。"}},{"@type":"Question","name":"Chrome 的书签有数量上限吗？","acceptedAnswer":{"@type":"Answer","text":"官方没有公布硬性上限，而且在到达上限之前，同步早就先变慢了。实际使用中，性能通常不是问题，找不到才是。"}}]}]}</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到正文</a>
+<div class="lang-hint">
+  <div class="wrap">
+    <span>这个页面有中文版。</span>
+    <a href="/zh/guide/how-to-clean-up-chrome-bookmarks/">查看中文版</a>
+    <button type="button" aria-label="Close">✕</button>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/zh/">
+      <img src="/assets/img/icon-512.png" alt="" width="26" height="26">
+      <span>Bookmark Cleanup</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide" href="/zh/#features">功能</a>
+      <a class="nav-hide" href="/zh/#how">怎么用</a>
+      <a href="/zh/guide/">指南</a>
+      <a class="nav-hide" href="/zh/#faq">常见问题</a>
+      <a class="nav-cta" href="/download/bookmark-cleanup-1.0.0.zip">安装</a>
+      <a class="lang" href="/guide/how-to-clean-up-chrome-bookmarks/" hreflang="en">English</a>
+    </nav>
+  </div>
+</header><main id="main">
+  <div class="wrap">
+    <article class="article">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/zh/">首页</a><span>/</span><a href="/zh/guide/">指南</a><span>/</span>如何清理 Chrome 书签
+      </nav>
+      <h1>如何清理 Chrome 书签</h1>
+      <div class="meta"><span>mynav</span><span>最后更新: 2026 年 12 月 2 日</span></div>
+      <p class="summary">清理 Chrome 书签的常规做法是打开书签管理器（Ctrl+Shift+O），一个文件夹一个文件夹地过，五秒内说不出理由的就删掉。但如果书签超过几百条，逐张卡片清理会更快 —— 因为它省掉了「在树里找位置」这个成本，而正是这个成本让手动清理总是半途而废。</p>
+      <div class="prose">
+
+<p>Chrome 的书签管理器本质上是一个文件浏览器。它擅长告诉你「东西在哪」，不擅长帮你决定「哪个该扔」。这个错位就是大多数清理行动在第四分钟结束的原因：打开、看到 1800 行、关掉。</p>
+<p>这篇给两种方法。第一种适合几十条，第二种适合几千条。</p>
+
+<h2>先搞清楚你在处理什么</h2>
+<p>用 <code>Ctrl+Shift+O</code> 打开书签管理器（Mac 是 <code>Cmd+Option+B</code>）。左栏是文件夹，右上角三个点里有「显示书签栏」。</p>
+<p>只看两个数字：</p>
+<ul>
+  <li><strong>书签总数。</strong>超过 500 条左右，靠翻列表就已经不现实了。</li>
+  <li><strong>空文件夹数量。</strong>空文件夹是很可靠的信号 —— 说明这套结构早就没人维护了。</li>
+</ul>
+<p>如果两个数字都很大，直接跳到方法二。方法一做不完。</p>
+
+<h2>方法一：手动清理（200 条以内）</h2>
+<ol>
+  <li><strong>先导出。</strong>书签管理器 → 三个点 → 导出书签。得到一个之后可以重新导入的 HTML 文件。这一步绝不能省。</li>
+  <li><strong>按文件夹处理，不要从头滚到尾。</strong>文件夹是一个语境：「菜谱」或「报税」。有语境，判断就便宜。</li>
+  <li><strong>用五秒法则。</strong>说不出「我为什么还会打开它」，就删掉。「以后可能有用」不是理由，它正是你走到今天这一步的原因。</li>
+  <li><strong>顺手删空文件夹。</strong>一个只有三条链接、没有任何用途的文件夹，比没有文件夹更糟。</li>
+  <li><strong>30 分钟就停。</strong>疲劳会带来错误决定，剩下的留给下一轮。</li>
+</ol>
+<p>这是诚实的工作量，但扩展性很差 —— 每一条都要右键、删除、在树里重新找回位置。</p>
+
+<h2>方法二：逐张卡片清理（几百到几千条）</h2>
+<p>方法一的瓶颈从来不是「删」这个动作，而是「列表要求你一边记住自己在结构里的位置，一边做判断」。把结构拿掉，成本就掉了一大半。</p>
+<ol>
+  <li><strong>安装 Bookmark Cleanup</strong>（Chrome 或 Edge）。它读取你已有的书签，不上传任何内容。</li>
+  <li><strong>看体检页。</strong>总数、分类数、重复组、空文件夹、域名 Top 一次给全。你也会在这里发现：某一个论坛居然占了你 300 条。</li>
+  <li><strong>先合并重复。</strong>一键删掉多余副本、保留一条。默认保留最早收藏的那条，也可以选「分类最深」。 </li>
+  <li><strong>开始刷。</strong>卡片随机出现，一次一张，带网页预览。下滑保留，上滑删除，按 C 改分类。</li>
+  <li><strong>写回。</strong>下载备份，勾选要覆盖的文件夹，输入 <code>DELETE</code>，确认。也可以只导出 HTML，不动浏览器。</li>
+</ol>
+<p>随机顺序在这里是有实际作用的。按文件夹排序，你等于把同一个语境重读 40 遍；打乱之后，每张卡只需要就事论事。</p>
+
+<div class="callout"><p><strong>为什么随机顺序更轻松：</strong>它把一个规划任务（「我的分类体系应该是什么样」）变成了识别任务（「我要不要这个」）。识别便宜得多，这也是短视频让人停不下来的同一个机制。</p></div>
+
+<h2>到底该留多少条书签？</h2>
+<p>没有标准答案，但有一个好用的检验：<strong>如果再次看到它时你已经认不出来，那它对你就不起作用。</strong>150 条你真的会用的链接，胜过 3000 条你只会划过去的。</p>
+<p>对大多数人来说，100–400 条、15 个以内的文件夹是合理区间。如果清完还是远超这个数，问题通常不在存储，而在入口 —— 见<a href="/zh/guide/bookmark-organization-methods/">整理方法</a>那篇。</p>
+
+<h2>让它不再反弹的节奏</h2>
+<ul>
+  <li><strong>每月 5 分钟：</strong>刷一轮。目标不是清空，而是「没有让自己难为情的东西」。</li>
+  <li><strong>每周 1 分钟：</strong>清空书签栏。它是队列，不是档案库。</li>
+  <li><strong>每次保存前：</strong>先想清楚放哪。如果想不出来，就别存。</li>
+</ul>
+<p>第二条比第一条更重要。绝大多数书签债务，都是在按下 Ctrl+D 之后那两秒里产生的。</p>
+
+      </div>
+
+      <div class="faq">
+    <details><summary>Chrome 的书签管理器在哪？</summary><p>Windows / Linux 按 Ctrl+Shift+O，Mac 按 Cmd+Option+B。也可以从右上角三个点 → 书签 → 书签管理器进入。</p></details>
+    <details><summary>删除书签会把网站删掉吗？</summary><p>不会。书签只是保存在浏览器配置里的一个快捷方式，删除它对网站本身没有任何影响。</p></details>
+    <details><summary>Chrome 的书签有数量上限吗？</summary><p>官方没有公布硬性上限，而且在到达上限之前，同步早就先变慢了。实际使用中，性能通常不是问题，找不到才是。</p></details>
+      </div>
+
+      <div class="cta-box">
+        <h2>拿自己的书签试一下</h2>
+        <p>免费，不需要账号。书签始终留在你的浏览器里。</p>
+        <a class="btn btn-primary" href="/download/bookmark-cleanup-1.0.0.zip">下载 Chrome 版</a>
+      </div>
+
+      <div class="related">
+        <h2>继续阅读</h2>
+        <ul>
+      <li><a href="/zh/guide/remove-duplicate-bookmarks/"><b>如何去除重复书签</b><span>重复书签是怎么产生的、什么才算真正的重复、以及三种合并方法。还包括合并时该保留哪一条的判断依据，以及从源头减少重复的习惯。</span></a></li>
+      <li><a href="/zh/guide/bookmark-organization-methods/"><b>能撑过半年的书签整理法</b><span>文件夹层级、命名习惯，以及一个你真的会清空的「稍后读」队列。三种书签整理体系，以及它们共同的失败原因和维持节奏。</span></a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/assets/img/icon-512.png" alt="" width="24" height="24">
+        <span>Bookmark Cleanup</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/guide/">指南</a>
+        <a href="/zh/terms/">用户协议</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <a href="https://mynav.top/" rel="noopener">mynav.top</a>
+        <a href="https://github.com/amujack/Bookmark-cleanup" rel="noopener">GitHub</a>
+        <a href="mailto:support@mynav.top">support@mynav.top</a>
+      </nav>
+    </div>
+    <p class="footer-note">一款免费的 Chrome / Edge 浏览器扩展，由 mynav 开发。 © 2026 mynav。书签清理以 MIT 许可发布。</p>
+  </div>
+</footer>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>

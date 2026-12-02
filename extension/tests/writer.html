@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>writer tests</title>
+<style>
+  body { font: 13px/1.6 ui-monospace, monospace; padding: 24px; }
+  .ok { color: #0b8a63; }
+  .fail { color: #b4402f; }
+</style>
+</head>
+<body>
+<pre id="out">running…</pre>
+<script type="module">
+let seq = 1000;
+let nodes = new Map();
+
+function makeNode(id, title, url = null) {
+  return { id, title, url, children: [] };
+}
+function reset() {
+  seq = 1000;
+  nodes = new Map();
+  for (const id of ['0', '1', '2', '3']) nodes.set(id, makeNode(id, id === '0' ? '' : 'root' + id));
+  nodes.get('0').children = ['1', '2', '3'];
+}
+function find(id) {
+  return nodes.get(id);
+}
+function detach(id) {
+  const node = find(id);
+  for (const parent of nodes.values()) {
+    const i = parent.children.indexOf(id);
+    if (i >= 0) parent.children.splice(i, 1);
+  }
+  return node;
+}
+function cloneShallow(id) {
+  const n = find(id);
+  return { id: n.id, title: n.title, url: n.url, parentId: null };
+}
+
+chrome.storage = {
+  local: {
+    _data: {},
+    async get(key) {
+      if (typeof key === 'string') return { [key]: this._data[key] };
+      return { ...this._data };
+    },
+    async set(obj) {
+      Object.assign(this._data, obj);
+    },
+    async remove(keys) {
+      (Array.isArray(keys) ? keys : [keys]).forEach((k) => delete this._data[k]);
+    }
+  }
+};
+
+chrome.bookmarks = {
+  async getTree() {
+    return [{ id: '0', title: '', children: ['1', '2', '3'].map(cloneShallow) }];
+  },
+  async getChildren(id) {
+    const node = find(id);
+    return node ? node.children.map(cloneShallow) : [];
+  },
+  async create({ parentId, title, url }) {
+    const id = String(++seq);
+    const node = makeNode(id, title || '', url || null);
+    nodes.set(id, node);
+    find(parentId).children.push(id);
+    return cloneShallow(id);
+  },
+  async move(id, { parentId, index }) {
+    detach(id);
+    const parent = find(parentId);
+    if (typeof index === 'number') parent.children.splice(index, 0, id);
+    else parent.children.push(id);
+    return cloneShallow(id);
+  },
+  async removeTree(id) {
+    const node = find(id);
+    if (!node) return;
+    detach(id);
+    const drop = (n) => {
+      n.children.forEach((c) => {
+        const child = find(c);
+        if (child) drop(child);
+        nodes.delete(c);
+      });
+    };
+    drop(node);
+    nodes.delete(id);
+  }
+};
+
+const { writeBack } = await import('../src/shared/writer.js');
+
+const lines = [];
+let pass = 0;
+let fail = 0;
+function eq(name, actual, expected) {
+  const a = JSON.stringify(actual);
+  const e = JSON.stringify(expected);
+  if (a === e) {
+    pass += 1;
+    lines.push(`ok   ${name}`);
+  } else {
+    fail += 1;
+    lines.push(`FAIL ${name}\n     got ${a}\n     want ${e}`);
+  }
+}
+
+function titlesOf(rootId) {
+  const out = [];
+  const walk = (id, prefix) => {
+    for (const childId of find(id).children) {
+      const n = find(childId);
+      if (n.url) out.push(prefix + n.title);
+      else {
+        out.push(prefix + n.title + '/');
+        walk(childId, prefix + n.title + '/');
+      }
+    }
+  };
+  walk(rootId, '');
+  return out;
+}
+
+// seed existing bookmarks in bar + other
+async function seed() {
+  reset();
+  await chrome.bookmarks.create({ parentId: '1', title: 'Old one', url: 'https://old.example/1' });
+  await chrome.bookmarks.create({ parentId: '1', title: 'Old two', url: 'https://old.example/2' });
+  await chrome.bookmarks.create({ parentId: '2', title: 'Keep me', url: 'https://keep.example/' });
+  await chrome.bookmarks.create({ parentId: '3', title: 'Mobile', url: 'https://mobile.example/' });
+}
+
+await seed();
+let progressCalls = 0;
+const result = await writeBack(
+  [
+    { title: 'New A', url: 'https://new.example/a', path: [], rootId: '1' },
+    { title: 'New B', url: 'https://new.example/b', path: ['Work'], rootId: '1' },
+    { title: 'New C', url: 'https://new.example/c', path: ['Work', 'Deep'], rootId: '1' }
+  ],
+  { bar: true, other: false, mobile: false },
+  () => {
+    progressCalls += 1;
+  }
+);
+
+eq('writeBack reports success', result.ok, true);
+eq('progress fired per bookmark', progressCalls >= 3, true);
+eq('bar replaced with new items', titlesOf('1'), ['New A', 'Work/', 'Work/New B', 'Work/Deep/', 'Work/Deep/New C']);
+eq('other bookmarks untouched', titlesOf('2'), ['Keep me']);
+eq('mobile bookmarks untouched', titlesOf('3'), ['Mobile']);
+eq('no staging folder left behind', titlesOf('1').some((t) => t.includes('staging')), false);
+
+await seed();
+await writeBack(
+  [
+    { title: 'Only', url: 'https://only.example/', path: ['Reading'], rootId: '2' }
+  ],
+  { bar: false, other: true, mobile: false }
+);
+eq('bar untouched when unchecked', titlesOf('1').length, 2);
+eq('other replaced when checked', titlesOf('2'), ['Reading/', 'Reading/Only']);
+
+// rollback path: force a failure mid-write by breaking create()
+await seed();
+const before = JSON.stringify(titlesOf('1'));
+const originalCreate = chrome.bookmarks.create;
+let calls = 0;
+chrome.bookmarks.create = async (arg) => {
+  calls += 1;
+  if (calls === 4) throw new Error('simulated failure');
+  return originalCreate(arg);
+};
+let threw = false;
+try {
+  await writeBack(
+    [
+      { title: 'A', url: 'https://a.example/', path: [], rootId: '1' },
+      { title: 'B', url: 'https://b.example/', path: ['X'], rootId: '1' },
+      { title: 'C', url: 'https://c.example/', path: ['X'], rootId: '1' }
+    ],
+    { bar: true, other: false, mobile: false }
+  );
+} catch {
+  threw = true;
+}
+chrome.bookmarks.create = originalCreate;
+eq('writeBack throws on failure', threw, true);
+eq('original tree survives a failed write', JSON.stringify(titlesOf('1')), before);
+
+document.querySelector('#out').innerHTML =
+  lines.map((l) => (l.startsWith('FAIL') ? `<span class="fail">${l}</span>` : `<span class="ok">${l}</span>`)).join('\n') +
+  `\n\n${pass} passed, ${fail} failed`;
+document.title = fail === 0 ? `PASS ${pass}` : `FAIL ${fail}`;
+</script>
+</body>
+</html>

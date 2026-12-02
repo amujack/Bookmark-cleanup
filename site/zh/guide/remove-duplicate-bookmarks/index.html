@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何去除 Chrome 重复书签（并且不删错那一条）</title>
+<meta name="description" content="重复书签是怎么产生的、什么才算真正的重复、以及三种合并方法。还包括合并时该保留哪一条的判断依据，以及从源头减少重复的习惯。">
+<link rel="canonical" href="https://bookmark-cleanup.mynav.top/zh/guide/remove-duplicate-bookmarks/">
+<link rel="alternate" hreflang="en" href="https://bookmark-cleanup.mynav.top/guide/remove-duplicate-bookmarks/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bookmark-cleanup.mynav.top/zh/guide/remove-duplicate-bookmarks/">
+<link rel="alternate" hreflang="x-default" href="https://bookmark-cleanup.mynav.top/guide/remove-duplicate-bookmarks/">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bookmark Cleanup">
+<meta property="og:title" content="如何去除 Chrome 重复书签（并且不删错那一条）">
+<meta property="og:description" content="重复书签是怎么产生的、什么才算真正的重复、以及三种合并方法。还包括合并时该保留哪一条的判断依据，以及从源头减少重复的习惯。">
+<meta property="og:url" content="https://bookmark-cleanup.mynav.top/zh/guide/remove-duplicate-bookmarks/">
+<meta property="og:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何去除 Chrome 重复书签（并且不删错那一条）">
+<meta name="twitter:description" content="重复书签是怎么产生的、什么才算真正的重复、以及三种合并方法。还包括合并时该保留哪一条的判断依据，以及从源头减少重复的习惯。">
+<meta name="twitter:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-zh.png">
+<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"如何去除重复书签","description":"重复书签是怎么产生的、什么才算真正的重复、以及三种合并方法。还包括合并时该保留哪一条的判断依据，以及从源头减少重复的习惯。","inLanguage":"zh-CN","mainEntityOfPage":"https://bookmark-cleanup.mynav.top/zh/guide/remove-duplicate-bookmarks/","author":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"},"publisher":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"},"dateModified":"2026-12-02","datePublished":"2026-12-02","image":"https://bookmark-cleanup.mynav.top/assets/img/og-zh.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://bookmark-cleanup.mynav.top/zh/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://bookmark-cleanup.mynav.top/zh/guide/"},{"@type":"ListItem","position":3,"name":"如何去除重复书签","item":"https://bookmark-cleanup.mynav.top/zh/guide/remove-duplicate-bookmarks/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Chrome 自带重复书签检测吗？","acceptedAnswer":{"@type":"Answer","text":"没有。书签管理器可以用搜索定位某个 URL，但无法列出重复项，也无法合并。要么手动，要么用扩展。"}},{"@type":"Question","name":"合并重复会不会丢掉书签原来的文件夹？","acceptedAnswer":{"@type":"Answer","text":"粗暴合并会。可靠的做法是保留选中那一条并原地不动，只删其他副本；如果你保留的那条在很浅的目录里，可以先移动再合并。"}},{"@type":"Question","name":"为什么导入书签后会出现重复？","acceptedAnswer":{"@type":"Answer","text":"导入是追加操作，不做去重。同一个文件导入两次，或者把备份导入到本来就含有这些书签的配置里，数量就会翻倍。"}}]}]}</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到正文</a>
+<div class="lang-hint">
+  <div class="wrap">
+    <span>这个页面有中文版。</span>
+    <a href="/zh/guide/remove-duplicate-bookmarks/">查看中文版</a>
+    <button type="button" aria-label="Close">✕</button>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/zh/">
+      <img src="/assets/img/icon-512.png" alt="" width="26" height="26">
+      <span>Bookmark Cleanup</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide" href="/zh/#features">功能</a>
+      <a class="nav-hide" href="/zh/#how">怎么用</a>
+      <a href="/zh/guide/">指南</a>
+      <a class="nav-hide" href="/zh/#faq">常见问题</a>
+      <a class="nav-cta" href="/download/bookmark-cleanup-1.0.0.zip">安装</a>
+      <a class="lang" href="/guide/remove-duplicate-bookmarks/" hreflang="en">English</a>
+    </nav>
+  </div>
+</header><main id="main">
+  <div class="wrap">
+    <article class="article">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/zh/">首页</a><span>/</span><a href="/zh/guide/">指南</a><span>/</span>如何去除重复书签
+      </nav>
+      <h1>如何去除重复书签</h1>
+      <div class="meta"><span>mynav</span><span>最后更新: 2026 年 12 月 2 日</span></div>
+      <p class="summary">Chrome 没有重复检测，所以只能按「归一化之后的 URL」比对，而不是按字符串比对。先剥掉追踪参数、www、锚点和结尾斜杠，再分组。合并时每组保留一条 —— 通常是收藏时间最早的那条，或者分类路径最具体的那条。</p>
+      <div class="prose">
+
+<p>重复不是因为你不小心。是因为收藏这个动作太便宜、同步又太隐形：笔记本上存一次，两周后手机上又存一次，再导入一个备份文件，里面两条都有。</p>
+<p>Chrome 会很乐意把三条都留着。管理器按名称排序，而三条的标题往往不一样，所以它们甚至不挨在一起。</p>
+
+<h2>什么才算真正的重复</h2>
+<p>按字符串比对几乎什么都找不到。下面五个 URL 是同一个页面，而其中只有两对是逐字节相同的：</p>
+<table>
+  <thead><tr><th>URL</th><th>差别</th></tr></thead>
+  <tbody>
+    <tr><td><code>https://example.com/post</code></td><td>基准</td></tr>
+    <tr><td><code>https://www.example.com/post</code></td><td>多了 www</td></tr>
+    <tr><td><code>https://example.com/post/</code></td><td>结尾斜杠</td></tr>
+    <tr><td><code>https://example.com/post?utm_source=twitter</code></td><td>追踪参数</td></tr>
+    <tr><td><code>https://example.com/post#comments</code></td><td>锚点</td></tr>
+  </tbody>
+</table>
+<p>所以规则是：<strong>先归一化，再比对。</strong>域名转小写、去掉 <code>www</code>、去掉已知的追踪参数（<code>utm_*</code>、<code>fbclid</code>、<code>gclid</code>、<code>spm</code>、<code>ref</code>、<code>mc_cid</code> 等）、剩余参数排序、丢掉 fragment、去掉结尾斜杠。</p>
+<p>但要小心有语义的参数。<code>?page=2</code> 是另一页；YouTube 的 <code>?v=</code> 就是视频本身。只剥你能明确叫出名字的追踪参数。</p>
+
+<h2>方法一：用扩展合并（最快）</h2>
+<ol>
+  <li>安装 Bookmark Cleanup，打开体检页。</li>
+  <li>它会给出重复<em>组数</em>和冗余链接数 —— 一个用了多年的配置里，「96 组、214 条冗余」是很典型的结果。</li>
+  <li>选保留策略：最早、分类最深、标题最长。默认「最早」，因为那代表你当初真正在意它的时刻。</li>
+  <li>合并。多余副本从工作集里移除，写回前仍然有备份和确认环节。</li>
+</ol>
+
+<h2>方法二：手动合并（只有几条重复）</h2>
+<p>书签管理器 → 搜域名 → 对比标题。Chrome 的搜索同时匹配标题和 URL，所以搜 <code>example.com</code> 比搜文章标题可靠 —— 标题可能已经改过了。</p>
+<p>用三个点菜单删掉多余的。拿不准保留哪条时，看文件夹路径：在「工作 / 客户 / 某公司」里的那条，通常才是有用的那条。</p>
+
+<h2>方法三：写脚本（给喜欢脚本的人）</h2>
+<p>没有任何受支持的方式能用 userscript 或 Node 脚本改 Chrome 书签 —— 书签数据库是锁住的，直接读有损坏配置的风险。唯一的受支持接口是 <code>chrome.bookmarks</code> 扩展 API，也就是说，你得写一个小扩展。</p>
+<p>如果只是要比对，归一化本身只有二十行：</p>
+<pre><code>function normalize(raw) {
+  const u = new URL(raw);
+  u.hash = '';
+  u.hostname = u.hostname.replace(/^www\./, '').toLowerCase();
+  const drop = /^(utm_|fbclid$|gclid$|spm$|ref$)/i;
+  const params = [...u.searchParams].filter(([k]) => !drop.test(k));
+  params.sort((a, b) => a[0].localeCompare(b[0]));
+  u.search = new URLSearchParams(params).toString();
+  u.pathname = u.pathname.replace(/\/+$/, '') || '/';
+  return u.toString();
+}</code></pre>
+<p>这个函数就是全部的重复检测逻辑，剩下的都只是记账。</p>
+
+<h2>该保留哪一条</h2>
+<table>
+  <thead><tr><th>策略</th><th>保留</th><th>适用</th></tr></thead>
+  <tbody>
+    <tr><td>最早</td><td>第一次收藏的那条</td><td>你相信自己当时的判断</td></tr>
+    <tr><td>分类最深</td><td>路径最具体的那条</td><td>你是后来才认真整理的</td></tr>
+    <tr><td>标题最长</td><td>描述最完整的那条</td><td>标题曾被自动截断</td></tr>
+  </tbody>
+</table>
+<p>无论选哪种，都别忘了看<em>文件夹路径</em>：一条在「未分类」、一条在「研究 / 论文」，即使 URL 相同，价值也完全不同。</p>
+
+<h2>从源头上减少重复</h2>
+<ul>
+  <li>尽量只在一个设备上收藏。同步产生的重复，通常始于两个设备各存了一次同一个页面。</li>
+  <li>存之前先搜。Chrome 的书签搜索很快，但很少有人用。</li>
+  <li>把备份导入已经有很多书签的配置时，选择「合并」而不是「导入」—— 直接导入一定会加重复。</li>
+</ul>
+
+      </div>
+
+      <div class="faq">
+    <details><summary>Chrome 自带重复书签检测吗？</summary><p>没有。书签管理器可以用搜索定位某个 URL，但无法列出重复项，也无法合并。要么手动，要么用扩展。</p></details>
+    <details><summary>合并重复会不会丢掉书签原来的文件夹？</summary><p>粗暴合并会。可靠的做法是保留选中那一条并原地不动，只删其他副本；如果你保留的那条在很浅的目录里，可以先移动再合并。</p></details>
+    <details><summary>为什么导入书签后会出现重复？</summary><p>导入是追加操作，不做去重。同一个文件导入两次，或者把备份导入到本来就含有这些书签的配置里，数量就会翻倍。</p></details>
+      </div>
+
+      <div class="cta-box">
+        <h2>一次点击找出所有重复组</h2>
+        <p>体检页会先告诉你到底有多少冗余链接，再决定要不要动手。</p>
+        <a class="btn btn-primary" href="/download/bookmark-cleanup-1.0.0.zip">下载 Chrome 版</a>
+      </div>
+
+      <div class="related">
+        <h2>继续阅读</h2>
+        <ul>
+      <li><a href="/zh/guide/how-to-clean-up-chrome-bookmarks/"><b>如何清理 Chrome 书签</b><span>一步一步清理 Chrome 书签：自带书签管理器的手动路线，以及更快的逐张卡片清理。附「多少条书签算合理」的判断标准与每月维持节奏。</span></a></li>
+      <li><a href="/zh/guide/import-export-bookmarks/"><b>在不同浏览器之间导入导出书签</b><span>书签导出文件是怎么工作的、每个浏览器的入口在哪、迁移时哪些东西能留下、哪些会悄悄丢失，以及会让中文标题变乱码的编码问题。</span></a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/assets/img/icon-512.png" alt="" width="24" height="24">
+        <span>Bookmark Cleanup</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/guide/">指南</a>
+        <a href="/zh/terms/">用户协议</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <a href="https://mynav.top/" rel="noopener">mynav.top</a>
+        <a href="https://github.com/amujack/Bookmark-cleanup" rel="noopener">GitHub</a>
+        <a href="mailto:support@mynav.top">support@mynav.top</a>
+      </nav>
+    </div>
+    <p class="footer-note">一款免费的 Chrome / Edge 浏览器扩展，由 mynav 开发。 © 2026 mynav。书签清理以 MIT 许可发布。</p>
+  </div>
+</footer>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>

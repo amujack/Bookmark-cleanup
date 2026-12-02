@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Remove Duplicate Bookmarks in Chrome</title>
+<meta name="description" content="Why duplicate bookmarks appear, what actually counts as a duplicate, and three ways to merge them — including which copy to keep when they differ.">
+<link rel="canonical" href="https://bookmark-cleanup.mynav.top/guide/remove-duplicate-bookmarks/">
+<link rel="alternate" hreflang="en" href="https://bookmark-cleanup.mynav.top/guide/remove-duplicate-bookmarks/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bookmark-cleanup.mynav.top/zh/guide/remove-duplicate-bookmarks/">
+<link rel="alternate" hreflang="x-default" href="https://bookmark-cleanup.mynav.top/guide/remove-duplicate-bookmarks/">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bookmark Cleanup">
+<meta property="og:title" content="How to Remove Duplicate Bookmarks in Chrome">
+<meta property="og:description" content="Why duplicate bookmarks appear, what actually counts as a duplicate, and three ways to merge them — including which copy to keep when they differ.">
+<meta property="og:url" content="https://bookmark-cleanup.mynav.top/guide/remove-duplicate-bookmarks/">
+<meta property="og:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Remove Duplicate Bookmarks in Chrome">
+<meta name="twitter:description" content="Why duplicate bookmarks appear, what actually counts as a duplicate, and three ways to merge them — including which copy to keep when they differ.">
+<meta name="twitter:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-en.png">
+<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to remove duplicate bookmarks","description":"Why duplicate bookmarks appear, what actually counts as a duplicate, and three ways to merge them — including which copy to keep when they differ.","inLanguage":"en","mainEntityOfPage":"https://bookmark-cleanup.mynav.top/guide/remove-duplicate-bookmarks/","author":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"},"publisher":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"},"dateModified":"2026-12-02","datePublished":"2026-12-02","image":"https://bookmark-cleanup.mynav.top/assets/img/og-en.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bookmark-cleanup.mynav.top/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://bookmark-cleanup.mynav.top/guide/"},{"@type":"ListItem","position":3,"name":"How to remove duplicate bookmarks","item":"https://bookmark-cleanup.mynav.top/guide/remove-duplicate-bookmarks/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Chrome have a built-in duplicate bookmark finder?","acceptedAnswer":{"@type":"Answer","text":"No. The Bookmark Manager can find a specific URL through search, but it cannot list duplicates or merge them. You either do it by hand or use an extension."}},{"@type":"Question","name":"Will merging duplicates lose the folder a bookmark was in?","acceptedAnswer":{"@type":"Answer","text":"Only if you merge carelessly. Good tools keep the chosen copy in place and delete the others; if the copy you keep sits in a shallow folder, consider moving it first."}},{"@type":"Question","name":"Why do duplicates appear after importing bookmarks?","acceptedAnswer":{"@type":"Answer","text":"Import adds bookmarks; it does not reconcile them. Importing the same file twice, or importing a backup into a profile that already contains those bookmarks, doubles them."}}]}]}</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<div class="lang-hint">
+  <div class="wrap">
+    <span>A Chinese version of this page is available.</span>
+    <a href="/zh/guide/remove-duplicate-bookmarks/">查看中文版</a>
+    <button type="button" aria-label="Close">✕</button>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/">
+      <img src="/assets/img/icon-512.png" alt="" width="26" height="26">
+      <span>Bookmark Cleanup</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide" href="/#features">Features</a>
+      <a class="nav-hide" href="/#how">How it works</a>
+      <a href="/guide/">Guides</a>
+      <a class="nav-hide" href="/#faq">FAQ</a>
+      <a class="nav-cta" href="/download/bookmark-cleanup-1.0.0.zip">Install</a>
+      <a class="lang" href="/zh/guide/remove-duplicate-bookmarks/" hreflang="zh-Hans">中文</a>
+    </nav>
+  </div>
+</header><main id="main">
+  <div class="wrap">
+    <article class="article">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/guide/">Guides</a><span>/</span>How to remove duplicate bookmarks
+      </nav>
+      <h1>How to remove duplicate bookmarks</h1>
+      <div class="meta"><span>mynav</span><span>Last updated: 2 December 2026</span></div>
+      <p class="summary">Chrome has no duplicate detector, so duplicates have to be found by comparing normalised URLs rather than exact strings. Strip tracking parameters, www, anchors and trailing slashes first, then group what is left. Merging keeps one copy per group — normally the oldest, or the one sitting in the most specific folder.</p>
+      <div class="prose">
+
+<p>Duplicates do not appear because you were careless. They appear because bookmarking is cheap and sync is invisible: you save a page on your laptop, save it again from a phone two weeks later, then import a backup file that contains both.</p>
+<p>Chrome will happily keep all three. Its manager sorts by name, and the three entries often have different titles, so they do not even sit next to each other.</p>
+
+<h2>What actually counts as a duplicate</h2>
+<p>Exact string matching finds almost nothing. These four URLs are the same page, and only one pair is byte-identical:</p>
+<table>
+  <thead><tr><th>URL</th><th>Difference</th></tr></thead>
+  <tbody>
+    <tr><td><code>https://example.com/post</code></td><td>baseline</td></tr>
+    <tr><td><code>https://www.example.com/post</code></td><td>www prefix</td></tr>
+    <tr><td><code>https://example.com/post/</code></td><td>trailing slash</td></tr>
+    <tr><td><code>https://example.com/post?utm_source=twitter</code></td><td>tracking parameter</td></tr>
+    <tr><td><code>https://example.com/post#comments</code></td><td>anchor</td></tr>
+  </tbody>
+</table>
+<p>So the rule is: <strong>normalise first, compare second.</strong> Lowercase the host, drop <code>www</code>, remove known tracking parameters (<code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, <code>spm</code>, <code>ref</code>, <code>mc_cid</code> and friends), sort the remaining parameters, drop the fragment, trim the trailing slash.</p>
+<p>Be careful with parameters that carry meaning. <code>?page=2</code> is a different page. <code>?v=</code> on YouTube is the whole identity of the video. Only strip parameters you can name as tracking.</p>
+
+<h2>Method 1: merge with an extension (fastest)</h2>
+<ol>
+  <li>Install Bookmark Cleanup and open the checkup screen.</li>
+  <li>It reports duplicate <em>groups</em> and the number of redundant links — "96 groups, 214 redundant links" is a typical result for a long-lived profile.</li>
+  <li>Choose the keep rule: oldest, deepest folder, or longest title. Oldest is a good default because it reflects when you actually cared about the page.</li>
+  <li>Merge. The redundant copies are removed from the working set, and you still get a backup and a confirmation step before anything is written to Chrome.</li>
+</ol>
+
+<h2>Method 2: merge by hand (a few duplicates)</h2>
+<p>Bookmark Manager → search for the domain → compare the titles. Chrome's search matches title and URL, so searching <code>example.com</code> is more reliable than searching the article title, which may have changed.</p>
+<p>Delete the extras with the three-dot menu. If you are unsure which copy to keep, check the folder path: the copy inside "Work / Clients / Acme" is usually the useful one.</p>
+
+<h2>Method 3: a script (for people who like scripts)</h2>
+<p>There is no supported way to touch Chrome bookmarks with a userscript or a Node script — the bookmarks database is locked, and reading it directly risks corrupting the profile. The supported surface is the <code>chrome.bookmarks</code> extension API, which means writing a small extension.</p>
+<p>If you only need the comparison, the normalisation is twenty lines:</p>
+<pre><code>function normalize(raw) {
+  const u = new URL(raw);
+  u.hash = '';
+  u.hostname = u.hostname.replace(/^www\./, '').toLowerCase();
+  const drop = /^(utm_|fbclid$|gclid$|spm$|ref$)/i;
+  const params = [...u.searchParams].filter(([k]) => !drop.test(k));
+  params.sort((a, b) => a[0].localeCompare(b[0]));
+  u.search = new URLSearchParams(params).toString();
+  u.pathname = u.pathname.replace(/\/+$/, '') || '/';
+  return u.toString();
+}</code></pre>
+<p>That function is the entire duplicate detector. Everything else is bookkeeping.</p>
+
+<h2>Which copy should you keep?</h2>
+<table>
+  <thead><tr><th>Strategy</th><th>Keeps</th><th>Best when</th></tr></thead>
+  <tbody>
+    <tr><td>Oldest</td><td>The first time you saved it</td><td>You trust your past judgement</td></tr>
+    <tr><td>Deepest folder</td><td>The copy with the richest path</td><td>You organised later, more carefully</td></tr>
+    <tr><td>Longest title</td><td>The most descriptive title</td><td>Titles were auto-truncated</td></tr>
+  </tbody>
+</table>
+<p>Whichever you pick, keep the <em>folder path</em> in mind: a duplicate in "Unsorted" and a duplicate in "Research / Papers" are not equal, even if the URL is.</p>
+
+<h2>Stopping duplicates at the source</h2>
+<ul>
+  <li>Save from one device where possible. Sync duplicates usually start with the same page saved twice on two devices.</li>
+  <li>Search before saving. Chrome's bookmark search is fast and underused.</li>
+  <li>When importing a backup into a profile that already has bookmarks, merge rather than import — a raw import always adds duplicates.</li>
+</ul>
+
+      </div>
+
+      <div class="faq">
+    <details><summary>Does Chrome have a built-in duplicate bookmark finder?</summary><p>No. The Bookmark Manager can find a specific URL through search, but it cannot list duplicates or merge them. You either do it by hand or use an extension.</p></details>
+    <details><summary>Will merging duplicates lose the folder a bookmark was in?</summary><p>Only if you merge carelessly. Good tools keep the chosen copy in place and delete the others; if the copy you keep sits in a shallow folder, consider moving it first.</p></details>
+    <details><summary>Why do duplicates appear after importing bookmarks?</summary><p>Import adds bookmarks; it does not reconcile them. Importing the same file twice, or importing a backup into a profile that already contains those bookmarks, doubles them.</p></details>
+      </div>
+
+      <div class="cta-box">
+        <h2>Find your duplicate groups in one click</h2>
+        <p>The checkup screen shows how many redundant links you have before you commit to anything.</p>
+        <a class="btn btn-primary" href="/download/bookmark-cleanup-1.0.0.zip">Download for Chrome</a>
+      </div>
+
+      <div class="related">
+        <h2>Keep reading</h2>
+        <ul>
+      <li><a href="/guide/how-to-clean-up-chrome-bookmarks/"><b>How to clean up Chrome bookmarks</b><span>A step-by-step guide to cleaning up Chrome bookmarks: the manual Bookmark Manager route, and a faster card-by-card review. Includes how many bookmarks to keep.</span></a></li>
+      <li><a href="/guide/import-export-bookmarks/"><b>Import and export bookmarks between browsers</b><span>How bookmark export files work, where each browser hides the option, what survives a transfer, and the encoding problem that mangles non-English titles.</span></a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/assets/img/icon-512.png" alt="" width="24" height="24">
+        <span>Bookmark Cleanup</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/guide/">Guides</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://mynav.top/" rel="noopener">mynav.top</a>
+        <a href="https://github.com/amujack/Bookmark-cleanup" rel="noopener">GitHub</a>
+        <a href="mailto:support@mynav.top">support@mynav.top</a>
+      </nav>
+    </div>
+    <p class="footer-note">A free browser extension for Chrome and Edge, built by mynav. © 2026 mynav. Bookmark Cleanup is released under the MIT Licence.</p>
+  </div>
+</footer>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="pop">
+  <header class="pop-head">
+    <img src="../../assets/icons/icon-32.png" alt="" width="20" height="20">
+    <strong data-i18n="app.name">Bookmark Cleanup</strong>
+    <button class="icon-btn" id="btnLang" title="Language">文</button>
+  </header>
+
+  <div class="pop-stats" id="stats">
+    <div><b id="pTotal">–</b><span data-i18n="popup.total">Bookmarks</span></div>
+    <div><b id="pFolders">–</b><span data-i18n="popup.folders">Folders</span></div>
+    <div class="accent"><b id="pDupes">–</b><span data-i18n="popup.dupes">Duplicates</span></div>
+    <div><b id="pDomains">–</b><span data-i18n="popup.domains">Domains</span></div>
+  </div>
+
+  <button class="primary" id="btnStart" data-i18n="popup.start">Start cleaning</button>
+  <button class="ghost" id="btnOptions" data-i18n="common.settings">Settings</button>
+
+  <p class="foot" data-i18n="popup.footer">Everything stays in your browser.</p>
+</div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

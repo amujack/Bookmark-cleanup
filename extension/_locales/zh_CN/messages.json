@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "书签清理",
+    "description": "扩展名称"
+  },
+  "extDesc": {
+    "message": "像刷短视频一样清理浏览器书签。一次一个，左删右留，自动识别重复链接，写回前自动备份。",
+    "description": "扩展描述"
+  }
+}

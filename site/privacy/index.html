@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Bookmark Cleanup</title>
+<meta name="description" content="What Bookmark Cleanup reads, where data is stored, and why your bookmarks never leave your browser. Permission by permission.">
+<link rel="canonical" href="https://bookmark-cleanup.mynav.top/privacy/">
+<link rel="alternate" hreflang="en" href="https://bookmark-cleanup.mynav.top/privacy/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bookmark-cleanup.mynav.top/zh/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://bookmark-cleanup.mynav.top/privacy/">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bookmark Cleanup">
+<meta property="og:title" content="Privacy Policy — Bookmark Cleanup">
+<meta property="og:description" content="What Bookmark Cleanup reads, where data is stored, and why your bookmarks never leave your browser. Permission by permission.">
+<meta property="og:url" content="https://bookmark-cleanup.mynav.top/privacy/">
+<meta property="og:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy Policy — Bookmark Cleanup">
+<meta name="twitter:description" content="What Bookmark Cleanup reads, where data is stored, and why your bookmarks never leave your browser. Permission by permission.">
+<meta name="twitter:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-en.png">
+<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy","description":"What Bookmark Cleanup reads, where data is stored, and why your bookmarks never leave your browser. Permission by permission.","url":"https://bookmark-cleanup.mynav.top/privacy/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Bookmark Cleanup","url":"https://bookmark-cleanup.mynav.top/"},"dateModified":"2026-12-02"}</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<div class="lang-hint">
+  <div class="wrap">
+    <span>A Chinese version of this page is available.</span>
+    <a href="/zh/privacy/">查看中文版</a>
+    <button type="button" aria-label="Close">✕</button>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/">
+      <img src="/assets/img/icon-512.png" alt="" width="26" height="26">
+      <span>Bookmark Cleanup</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide" href="/#features">Features</a>
+      <a class="nav-hide" href="/#how">How it works</a>
+      <a href="/guide/">Guides</a>
+      <a class="nav-hide" href="/#faq">FAQ</a>
+      <a class="nav-cta" href="/download/bookmark-cleanup-1.0.0.zip">Install</a>
+      <a class="lang" href="/zh/privacy/" hreflang="zh-Hans">中文</a>
+    </nav>
+  </div>
+</header><main id="main">
+  <div class="wrap">
+    <article class="article legal">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span>Privacy Policy
+      </nav>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: 2 December 2026</p>
+      
+<p>Bookmark Cleanup is built so that your bookmarks do not leave your device. This page explains exactly what the extension reads, what it stores, and what it never does. Operator: <strong>mynav</strong>.</p>
+
+<h2>The short version</h2>
+<ul>
+  <li>No account, no sign-in, no server that receives your bookmarks.</li>
+  <li>Your bookmark tree is processed inside your browser and stored in your browser's local extension storage.</li>
+  <li>No analytics, no advertising identifiers, no tracking pixels.</li>
+  <li>Uninstalling the extension removes its local data.</li>
+</ul>
+
+<h2>Permissions, one by one</h2>
+<table>
+  <thead><tr><th>Permission</th><th>Why it is needed</th></tr></thead>
+  <tbody>
+    <tr><td><code>bookmarks</code></td><td>Read your bookmark tree, and write it back when you explicitly confirm. This is the core function of the product.</td></tr>
+    <tr><td><code>storage</code></td><td>Keep your settings, the current review session, and cached page previews locally.</td></tr>
+    <tr><td><code>unlimitedStorage</code></td><td>Allow the local preview cache to hold tens of thousands of entries without hitting the default quota.</td></tr>
+    <tr><td><code>favicon</code></td><td>Display the site icon for each bookmark. Resolved locally through Chrome's own favicon cache.</td></tr>
+    <tr><td>Optional site access</td><td>Requested only if you turn on live previews or poster images. Used to read the page's title, description and cover image so the card is not blank.</td></tr>
+  </tbody>
+</table>
+
+<h2>What the optional site access does</h2>
+<p>With your permission, the extension may request a bookmarked URL directly from your browser to read its <code>&lt;title&gt;</code>, meta description and Open Graph image, and to check whether the site allows being embedded in a frame. The response is parsed locally; only the extracted title, description, image URL and a timestamp are cached. Page content is not stored, and no request is routed through a mynav server.</p>
+<p>You can revoke this permission at any time from <code>chrome://extensions</code> → Bookmark Cleanup → Site access. Without it, cards show the site icon and title only.</p>
+
+<h2>What is stored, and where</h2>
+<p>All data lives in <code>chrome.storage.local</code> inside your browser profile:</p>
+<ul>
+  <li>Settings (language, duplicate strategy, write-back scope).</li>
+  <li>The current review session, so a closed tab does not lose your progress.</li>
+  <li>A snapshot of your bookmark tree, kept so you can restore after a write.</li>
+  <li>Cached preview metadata, capped and evicted oldest-first.</li>
+</ul>
+<p>Nothing in that list is transmitted anywhere. Removing the extension deletes it.</p>
+
+<h2>Backup files</h2>
+<p>When you download a backup, the file is generated in your browser and saved to your downloads folder by your browser. It is not uploaded. You control where it goes and when it is deleted.</p>
+
+<h2>The website</h2>
+<p>The site is a static site hosted on Cloudflare Pages. It sets no cookies and runs no analytics scripts. Cloudflare processes standard request logs (IP address, user agent, requested path) as part of serving any website; see Cloudflare's privacy policy for details. The language suggestion banner uses <code>localStorage</code> to remember that you dismissed it — that value stays on your device.</p>
+
+<h2>Children</h2>
+<p>The extension is not directed at children under 13 and collects no personal data from anyone.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the date above changes with it. Material changes will also be noted in the extension's release notes.</p>
+
+<h2>Contact</h2>
+<p>Privacy questions: <a href="mailto:support@mynav.top">support@mynav.top</a>.</p>
+
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/assets/img/icon-512.png" alt="" width="24" height="24">
+        <span>Bookmark Cleanup</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/guide/">Guides</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://mynav.top/" rel="noopener">mynav.top</a>
+        <a href="https://github.com/amujack/Bookmark-cleanup" rel="noopener">GitHub</a>
+        <a href="mailto:support@mynav.top">support@mynav.top</a>
+      </nav>
+    </div>
+    <p class="footer-note">A free browser extension for Chrome and Edge, built by mynav. © 2026 mynav. Bookmark Cleanup is released under the MIT Licence.</p>
+  </div>
+</footer>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在不同浏览器之间导入导出书签（HTML 文件到底是什么）</title>
+<meta name="description" content="书签导出文件是怎么工作的、每个浏览器的入口在哪、迁移时哪些东西能留下、哪些会悄悄丢失，以及会让中文标题变乱码的编码问题。">
+<link rel="canonical" href="https://bookmark-cleanup.mynav.top/zh/guide/import-export-bookmarks/">
+<link rel="alternate" hreflang="en" href="https://bookmark-cleanup.mynav.top/guide/import-export-bookmarks/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bookmark-cleanup.mynav.top/zh/guide/import-export-bookmarks/">
+<link rel="alternate" hreflang="x-default" href="https://bookmark-cleanup.mynav.top/guide/import-export-bookmarks/">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bookmark Cleanup">
+<meta property="og:title" content="在不同浏览器之间导入导出书签（HTML 文件到底是什么）">
+<meta property="og:description" content="书签导出文件是怎么工作的、每个浏览器的入口在哪、迁移时哪些东西能留下、哪些会悄悄丢失，以及会让中文标题变乱码的编码问题。">
+<meta property="og:url" content="https://bookmark-cleanup.mynav.top/zh/guide/import-export-bookmarks/">
+<meta property="og:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="在不同浏览器之间导入导出书签（HTML 文件到底是什么）">
+<meta name="twitter:description" content="书签导出文件是怎么工作的、每个浏览器的入口在哪、迁移时哪些东西能留下、哪些会悄悄丢失，以及会让中文标题变乱码的编码问题。">
+<meta name="twitter:image" content="https://bookmark-cleanup.mynav.top/assets/img/og-zh.png">
+<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"在不同浏览器之间导入导出书签","description":"书签导出文件是怎么工作的、每个浏览器的入口在哪、迁移时哪些东西能留下、哪些会悄悄丢失，以及会让中文标题变乱码的编码问题。","inLanguage":"zh-CN","mainEntityOfPage":"https://bookmark-cleanup.mynav.top/zh/guide/import-export-bookmarks/","author":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"},"publisher":{"@type":"Organization","name":"mynav","url":"https://mynav.top/"},"dateModified":"2026-12-02","datePublished":"2026-12-02","image":"https://bookmark-cleanup.mynav.top/assets/img/og-zh.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://bookmark-cleanup.mynav.top/zh/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://bookmark-cleanup.mynav.top/zh/guide/"},{"@type":"ListItem","position":3,"name":"在不同浏览器之间导入导出书签","item":"https://bookmark-cleanup.mynav.top/zh/guide/import-export-bookmarks/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"浏览器用什么格式保存书签？","acceptedAnswer":{"@type":"Answer","text":"Netscape Bookmark File Format —— 一个 DOCTYPE 为 NETSCAPE-Bookmark-file-1 的 HTML 文件，内容是文件夹和链接的嵌套定义列表。所有主流浏览器都能读写。"}},{"@type":"Question","name":"导入书签会覆盖我现有的书签吗？","acceptedAnswer":{"@type":"Answer","text":"不会。导入是追加 —— 它把文件合并进你现有的树，这正是重复出现的原因。用干净的文件，或者导入后再清理。"}},{"@type":"Question","name":"为什么导入后文件夹名变成了另一种语言？","acceptedAnswer":{"@type":"Answer","text":"Chrome 和 Edge 会本地化顶层文件夹名（「书签栏」/「其他书签」）。跨语言导入后，你可能会同时拥有同一个根文件夹的两个语言版本。"}}]}]}</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到正文</a>
+<div class="lang-hint">
+  <div class="wrap">
+    <span>这个页面有中文版。</span>
+    <a href="/zh/guide/import-export-bookmarks/">查看中文版</a>
+    <button type="button" aria-label="Close">✕</button>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/zh/">
+      <img src="/assets/img/icon-512.png" alt="" width="26" height="26">
+      <span>Bookmark Cleanup</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide" href="/zh/#features">功能</a>
+      <a class="nav-hide" href="/zh/#how">怎么用</a>
+      <a href="/zh/guide/">指南</a>
+      <a class="nav-hide" href="/zh/#faq">常见问题</a>
+      <a class="nav-cta" href="/download/bookmark-cleanup-1.0.0.zip">安装</a>
+      <a class="lang" href="/guide/import-export-bookmarks/" hreflang="en">English</a>
+    </nav>
+  </div>
+</header><main id="main">
+  <div class="wrap">
+    <article class="article">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/zh/">首页</a><span>/</span><a href="/zh/guide/">指南</a><span>/</span>在不同浏览器之间导入导出书签
+      </nav>
+      <h1>在不同浏览器之间导入导出书签</h1>
+      <div class="meta"><span>mynav</span><span>最后更新: 2026 年 12 月 2 日</span></div>
+      <p class="summary">所有主流浏览器都用同一个 Netscape Bookmark HTML 文件来导入导出书签 —— 一个由链接和文件夹组成的嵌套定义列表。从源浏览器导出、导入目标浏览器，文件夹结构通常能完整保留，而网站图标、标签和访问历史不会。</p>
+      <div class="prose">
+
+<p>书签的可移植性，建立在一个 1996 年的文件格式上。它叫 <em>Netscape Bookmark File Format</em>，除了一份非正式描述之外没有正式规范，但它是所有浏览器唯一达成共识的东西。</p>
+<p>了解它的形状，就能在迁移出问题之前预判大部分问题。</p>
+
+<h2>各浏览器的入口</h2>
+<table>
+  <thead><tr><th>浏览器</th><th>导出</th><th>导入</th></tr></thead>
+  <tbody>
+    <tr><td>Chrome</td><td>书签管理器 → ⋮ → 导出书签</td><td>书签管理器 → ⋮ → 导入书签</td></tr>
+    <tr><td>Edge</td><td>收藏夹 → ⋯ → 导出收藏夹</td><td>收藏夹 → ⋯ → 导入收藏夹</td></tr>
+    <tr><td>Firefox</td><td>文库 → 导入和备份 → 导出书签到 HTML</td><td>文库 → 导入和备份 → 从 HTML 导入书签</td></tr>
+    <tr><td>Safari</td><td>文件 → 导出 → 书签…</td><td>文件 → 从导入 → 书签.html</td></tr>
+  </tbody>
+</table>
+<p>Chrome 和 Edge 都会把 <code>bookmarks_YYYY_MM_DD.html</code> 写进下载目录。</p>
+
+<h2>文件里到底有什么</h2>
+<pre><code>&lt;!DOCTYPE NETSCAPE-Bookmark-file-1&gt;
+&lt;META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8"&gt;
+&lt;TITLE&gt;Bookmarks&lt;/TITLE&gt;
+&lt;H1&gt;Bookmarks&lt;/H1&gt;
+&lt;DL&gt;&lt;p&gt;
+    &lt;DT&gt;&lt;H3&gt;工作&lt;/H3&gt;
+    &lt;DL&gt;&lt;p&gt;
+        &lt;DT&gt;&lt;A HREF="https://example.com/post" ADD_DATE="1700000000"&gt;一篇文章&lt;/A&gt;
+    &lt;/DL&gt;&lt;p&gt;
+&lt;/DL&gt;&lt;p&gt;</code></pre>
+<p>整个格式就是这样：一个 <code>&lt;DL&gt;</code> 列表，里面是一堆 <code>&lt;DT&gt;</code> 条目，每个条目要么是 <code>&lt;H3&gt;</code> 文件夹（后面跟一个嵌套 <code>&lt;DL&gt;</code>），要么是 <code>&lt;A&gt;</code> 链接。<code>ADD_DATE</code> 是秒级 Unix 时间戳。</p>
+
+<h2>什么能留下来</h2>
+<table>
+  <thead><tr><th>数据</th><th>是否保留</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>URL</td><td class="yes">保留</td><td>唯一真正重要的东西</td></tr>
+    <tr><td>文件夹结构</td><td class="yes">保留</td><td>嵌套关系完整，包括空文件夹</td></tr>
+    <tr><td>标题</td><td class="yes">保留</td><td>按存储原样，包括自动生成的标题</td></tr>
+    <tr><td>收藏时间</td><td class="yes">通常</td><td>部分导出工具会丢掉 <code>ADD_DATE</code></td></tr>
+    <tr><td>网站图标</td><td class="no">丢失</td><td>由目标浏览器重新抓取</td></tr>
+    <tr><td>标签 / 关键词</td><td class="no">丢失</td><td>不在格式里</td></tr>
+    <tr><td>访问历史</td><td class="no">丢失</td><td>存在另一个数据库里</td></tr>
+    <tr><td>书签栏与其他书签之分</td><td class="no">部分</td><td>取决于导出方用的文件夹命名</td></tr>
+  </tbody>
+</table>
+
+<h2>编码问题</h2>
+<p>文件里声明了 UTF-8，但并不是每个导出工具都遵守。如果标题里有中文、日文或韩文，而文件来自较旧的工具，目标浏览器可能显示成 <code>?????</code> 或者乱码。</p>
+<p>两个修法，按优先级：</p>
+<ul>
+  <li>用当前版本的源浏览器重新导出。这几乎总能解决。</li>
+  <li>如果文件改不动，按 GBK（简体中文）或 Shift-JIS（日文）解码后另存为 UTF-8，再导入。一个好的导入器在看到替换字符时，也会自动尝试备用解码。</li>
+</ul>
+
+<h2>为什么导入会产生重复</h2>
+<p>导入是追加。Chrome 不会检查这条书签是否已经存在，它直接把文件内容塞进你现有的树。同一个文件导两次，所有东西翻倍。</p>
+<p>可靠的顺序是：<strong>先清理，再导入。</strong>要么在文件源头合并重复，要么导进一个干净的配置里清理完再导出。</p>
+
+<div class="callout"><p><strong>更安全的迁移路径：</strong>旧浏览器导出 → 导入一个干净的 Chrome 配置 → 在那里清理 → 再导出 → 把这份干净的文件导入主配置。一次干净的导入，胜过两次混乱的。</p></div>
+
+<h2>把导出当成备份</h2>
+<p>HTML 导出只是 URL 和文件夹的快照，不是浏览状态备份，也不含标签页组、会话和历史记录。</p>
+<p>在批量改动书签之前，两种都留一份：HTML 用于「换浏览器」，JSON 快照用于「精确还原」。HTML 是给别人的，JSON 是给自己的退路。</p>
+
+      </div>
+
+      <div class="faq">
+    <details><summary>浏览器用什么格式保存书签？</summary><p>Netscape Bookmark File Format —— 一个 DOCTYPE 为 NETSCAPE-Bookmark-file-1 的 HTML 文件，内容是文件夹和链接的嵌套定义列表。所有主流浏览器都能读写。</p></details>
+    <details><summary>导入书签会覆盖我现有的书签吗？</summary><p>不会。导入是追加 —— 它把文件合并进你现有的树，这正是重复出现的原因。用干净的文件，或者导入后再清理。</p></details>
+    <details><summary>为什么导入后文件夹名变成了另一种语言？</summary><p>Chrome 和 Edge 会本地化顶层文件夹名（「书签栏」/「其他书签」）。跨语言导入后，你可能会同时拥有同一个根文件夹的两个语言版本。</p></details>
+      </div>
+
+      <div class="cta-box">
+        <h2>导入、清理、干净地导出</h2>
+        <p>把任意浏览器导出的 HTML 导进来，一张一张清完，再写回或重新导出。</p>
+        <a class="btn btn-primary" href="/download/bookmark-cleanup-1.0.0.zip">下载 Chrome 版</a>
+      </div>
+
+      <div class="related">
+        <h2>继续阅读</h2>
+        <ul>
+      <li><a href="/zh/guide/how-to-clean-up-chrome-bookmarks/"><b>如何清理 Chrome 书签</b><span>一步一步清理 Chrome 书签：自带书签管理器的手动路线，以及更快的逐张卡片清理。附「多少条书签算合理」的判断标准与每月维持节奏。</span></a></li>
+      <li><a href="/zh/guide/remove-duplicate-bookmarks/"><b>如何去除重复书签</b><span>重复书签是怎么产生的、什么才算真正的重复、以及三种合并方法。还包括合并时该保留哪一条的判断依据，以及从源头减少重复的习惯。</span></a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/assets/img/icon-512.png" alt="" width="24" height="24">
+        <span>Bookmark Cleanup</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/zh/guide/">指南</a>
+        <a href="/zh/terms/">用户协议</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <a href="https://mynav.top/" rel="noopener">mynav.top</a>
+        <a href="https://github.com/amujack/Bookmark-cleanup" rel="noopener">GitHub</a>
+        <a href="mailto:support@mynav.top">support@mynav.top</a>
+      </nav>
+    </div>
+    <p class="footer-note">一款免费的 Chrome / Edge 浏览器扩展，由 mynav 开发。 © 2026 mynav。书签清理以 MIT 许可发布。</p>
+  </div>
+</footer>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>
