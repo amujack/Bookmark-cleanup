@@ -113,6 +113,15 @@ function buildTree(items) {
   return root;
 }
 
+async function countUrls(parentId) {
+  let count = 0;
+  const children = await chrome.bookmarks.getChildren(parentId);
+  for (const child of children) {
+    count += child.url ? 1 : await countUrls(child.id);
+  }
+  return count;
+}
+
 async function emitTree(node, parentId, tick) {
   for (const entry of node.entries) {
     if (entry.kind === 'bookmark') {
@@ -145,9 +154,15 @@ export async function writeBack(items, scope, onProgress = () => {}) {
   const rootIds = requested.filter((id) => present.has(id));
   if (!rootIds.length) throw new WriteError('scope-missing', 'init');
 
+  // 只写回落在勾选范围里的条目。范围外的条目保持原样，但要如实报给用户，
+  // 不能让它们凭空消失（旧版是直接过滤掉，界面却按总数报“已写入”）。
+  const targets = (items || []).filter((item) => rootIds.includes(item.rootId || '1'));
+  const skipped = (items || []).length - targets.length;
+  const total = targets.length;
+  if (!total) throw new WriteError('nothing-to-write', 'init');
+
   const token = await acquireLock();
 
-  const total = items.length;
   let done = 0;
   let stagingId = null;
   let phase = 'init';
@@ -169,7 +184,7 @@ export async function writeBack(items, scope, onProgress = () => {}) {
 
     phase = 'emit';
     for (const rootId of rootIds) {
-      const list = items.filter((item) => (item.rootId || '1') === rootId);
+      const list = targets.filter((item) => (item.rootId || '1') === rootId);
       await emitTree(buildTree(list), buckets.get(rootId), () => {
         done += 1;
         onProgress(done, total);
@@ -179,6 +194,11 @@ export async function writeBack(items, scope, onProgress = () => {}) {
     phase = 'verify';
     const created = await chrome.bookmarks.getChildren(stagingId);
     if (created.length !== rootIds.length) throw new Error('staging-verify-failed');
+    // 关键校验：清空原节点前，暂存区里的书签数必须和目标数一致。
+    // 少一条都不行——否则下一步“清空 + 搬移”就是不可逆的数据丢失。
+    let staged = 0;
+    for (const rootId of rootIds) staged += await countUrls(buckets.get(rootId));
+    if (staged !== total) throw new Error(`staging-count-mismatch: ${staged}/${total}`);
 
     phase = 'clear';
     for (const rootId of rootIds) {
@@ -202,8 +222,11 @@ export async function writeBack(items, scope, onProgress = () => {}) {
     phase = 'cleanup';
     await chrome.bookmarks.removeTree(stagingId);
     stagingId = null;
-    await setJournal({ status: 'done', finishedAt: Date.now(), written: total });
-    return { ok: true, written: total };
+
+    let written = 0;
+    for (const rootId of rootIds) written += await countUrls(rootId);
+    await setJournal({ status: 'done', finishedAt: Date.now(), written, expected: total, skipped });
+    return { ok: true, written, expected: total, skipped };
   } catch (error) {
     if (stagingId) {
       try {

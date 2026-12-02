@@ -1,6 +1,6 @@
 {
   "name": "bookmark-cleanup",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "type": "module",
   "description": "Clean up your browser bookmarks like scrolling short videos.",
@@ -11,6 +11,8 @@
     "test": "node tools/test-core.mjs",
     "zip": "python tools/pack-extension.py",
     "assets": "python tools/make-icons.py && python tools/make-og.py",
-    "preview": "python tools/gen-preview.py"
+    "preview": "python tools/gen-preview.py",
+    "test:ext": "node tools/run-ext-test.mjs tests/writer.html",
+    "test:ui": "node tools/probe-ui-write.mjs"
   }
 }

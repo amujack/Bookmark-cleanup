@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] — 2026-12-02
+
+### Fixed
+
+- **A write could be refused with a meaningless message and nothing told you why.** With all three areas unchecked, the write button replied with the panel heading itself ("要覆盖的分类" / "Areas to overwrite") and returned without touching anything — which reads like a confirmation, not a rejection. It now says which areas to pick, and the write screen pre-checks the areas your bookmarks actually live in, so an empty scope cannot happen by accident.
+- **A write could report success while creating nothing.** The staging folder was only checked for the right number of buckets, never for the right number of bookmarks, so a run that emitted zero items cleared the roots and still showed "done". Before anything is cleared, the staging tree is now counted and must match the target exactly; otherwise the run aborts with the original tree untouched.
+- Writes with nothing to write (empty list, or every item outside the selected scope) are refused instead of clearing the roots.
+- If the page was opened before the extension was updated, its `chrome.*` calls are dead. That case now says the page is stale and asks you to reopen it, instead of failing silently.
+- The done screen now reads the browser back and shows how many bookmarks are actually there, plus how many were outside the write-back scope and left alone.
+
+### Added
+
+- `tools/run-ext-test.mjs` runs the in-extension test pages in a real Chrome; `tools/probe-ui-write.mjs` drives the whole UI flow (import → swipe → write) end to end and prints the resulting bookmark tree.
+
 ## [1.1.1] — 2026-12-02
 
 ### Fixed

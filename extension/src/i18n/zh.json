@@ -150,5 +150,12 @@
   "err.permission": "需要授权。请再点一次按钮并允许访问。",
   "err.tooMany": "文件太大，无法导入。",
   "report.restart": "重新开始",
-  "write.mayNeedRestore": "书签可能已被部分改动。点下面的「从快照还原」可以恢复。"
+  "write.mayNeedRestore": "书签可能已被部分改动。点下面的「从快照还原」可以恢复。",
+  "write.scopeNeeded": "请至少勾选一个要覆盖的分类：书签栏、其他书签或移动端书签。",
+  "write.nothingToWrite": "没有可写入的书签，这次什么都没改。",
+  "write.confirmFirst": "请先在输入框里输入 {word}，再点写入。",
+  "write.contextLost": "这个页面是在扩展更新前打开的，已经失效。请关掉它，从扩展图标重新打开。",
+  "done.liveCount": "浏览器现在共 {n} 条书签",
+  "done.skipped": "另有 {n} 条不在写回范围，保持原样",
+  "done.mismatch": "注意：实际只写回 {written} 条，预期 {expected} 条。建议从快照还原后重试。"
 }

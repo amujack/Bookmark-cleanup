@@ -615,6 +615,21 @@ function createFolderAndMove() {
 
 /* ---------------- write ---------------- */
 
+// 进写入页时勾选“数据真正所在的分类”。上一次保存的设置全是空时（很容易在页面上
+// 手动取消掉），不要把一个空标准摆给用户——那是“点了覆盖写入却什么都没发生”的根源。
+function pickScope() {
+  const saved = settings.scope || {};
+  if (saved.bar || saved.other || saved.mobile) return saved;
+  const roots = new Set(state.finalItems.map((item) => item.rootId || '1'));
+  const fallback = {
+    bar: roots.has('1'),
+    other: roots.has('2'),
+    mobile: roots.has('3') && !roots.has('1') && !roots.has('2')
+  };
+  if (!fallback.bar && !fallback.other && !fallback.mobile) fallback.bar = true;
+  return fallback;
+}
+
 function goWrite() {
   state.finalItems = bm.applyDecisions(state.items, state.decisions);
   const folders = new Set();
@@ -632,10 +647,11 @@ function goWrite() {
     n: state.finalItems.length.toLocaleString(),
     f: folders.size.toLocaleString()
   });
-  $('#scopeBar').checked = settings.scope.bar;
-  $('#scopeOther').checked = settings.scope.other;
-  $('#scopeMobile').checked = settings.scope.mobile;
-  $('#mobileWarn').hidden = !settings.scope.mobile;
+  const scope = pickScope();
+  $('#scopeBar').checked = scope.bar;
+  $('#scopeOther').checked = scope.other;
+  $('#scopeMobile').checked = scope.mobile;
+  $('#mobileWarn').hidden = !scope.mobile;
   $('#confirmLabel').textContent = t('write.confirmTitle', { word: 'DELETE' });
   $('#confirmInput').value = '';
   $('#btnWrite').disabled = true;
@@ -674,6 +690,11 @@ function setWriteBusy(busy) {
 
 async function doWrite() {
   if (state.writing) return;
+  // 扩展被更新/重载后，旧标签页里的 chrome.* 会失效：不拦住的话点击只会静默失败
+  if (!chrome.runtime || !chrome.runtime.id) {
+    toast(t('write.contextLost'));
+    return;
+  }
 
   const scope = {
     bar: $('#scopeBar').checked,
@@ -681,10 +702,17 @@ async function doWrite() {
     mobile: $('#scopeMobile').checked
   };
   if (!scope.bar && !scope.other && !scope.mobile) {
-    toast(t('write.scopeTitle'));
+    toast(t('write.scopeNeeded'));
     return;
   }
-  if ($('#confirmInput').value.trim().toUpperCase() !== 'DELETE') return;
+  if (!state.finalItems.length) {
+    toast(t('write.nothingToWrite'));
+    return;
+  }
+  if ($('#confirmInput').value.trim().toUpperCase() !== 'DELETE') {
+    toast(t('write.confirmFirst', { word: 'DELETE' }));
+    return;
+  }
 
   setWriteBusy(true);
   $('#writeFailHint').hidden = true;
@@ -696,18 +724,22 @@ async function doWrite() {
     // 先落一份快照：写入中途失败时，用户手上永远有一个可以点“从快照还原”的状态
     await snapshotCurrentTree();
 
-    await writeBack(state.finalItems, scope, (done, total) => {
+    const result = await writeBack(state.finalItems, scope, (done, total) => {
       $('#writeFill').style.width = `${(done / Math.max(total, 1)) * 100}%`;
       $('#writeProgressText').textContent = t('write.progress', { done, total });
     });
     await setSettings({ scope });
-    await showDone();
+    await showDone(result);
   } catch (error) {
     const code = error && error.message;
     if (code === 'write-busy') {
       toast(t('write.busy'));
     } else if (code === 'scope-empty' || code === 'scope-missing') {
-      toast(t('write.scopeTitle'));
+      toast(t('write.scopeNeeded'));
+    } else if (code === 'nothing-to-write') {
+      toast(t('write.nothingToWrite'));
+    } else if (String(code).includes('context invalidated')) {
+      toast(t('write.contextLost'));
     } else {
       toast(t('write.fail', { msg: code || 'error' }));
     }
@@ -723,7 +755,7 @@ async function doWrite() {
   }
 }
 
-async function showDone() {
+async function showDone(result) {
   const before = state.initialTotal;
   const after = state.finalItems.length;
   $('#doneBefore').textContent = before.toLocaleString();
@@ -731,6 +763,31 @@ async function showDone() {
   $('#doneDeleted').textContent = String(state.deleted);
   $('#doneMoved').textContent = String(state.moved);
   $('#doneDeduped').textContent = String(state.deduped);
+
+  // 写完直接回读浏览器：让“到底写进去没有”有一个可核对的事实，而不是只说一句“已完成”
+  const expected = result && typeof result.expected === 'number' ? result.expected : after;
+  let live = null;
+  try {
+    const { items } = await bm.loadBrowserBookmarks();
+    live = items.length;
+  } catch {
+    live = null;
+  }
+  const liveNode = $('#doneLive');
+  if (liveNode) {
+    const parts = [];
+    if (live !== null) parts.push(t('done.liveCount', { n: live.toLocaleString() }));
+    if (result && result.skipped) parts.push(t('done.skipped', { n: String(result.skipped) }));
+    liveNode.hidden = parts.length === 0;
+    liveNode.textContent = parts.join(' · ');
+  }
+  const warnNode = $('#doneWarn');
+  if (warnNode) {
+    const bad = result && typeof result.written === 'number' && result.written !== expected;
+    warnNode.hidden = !bad;
+    if (bad) warnNode.textContent = t('done.mismatch', { written: String(result.written), expected: String(expected) });
+  }
+
   await clearSession();
   show('done');
 }

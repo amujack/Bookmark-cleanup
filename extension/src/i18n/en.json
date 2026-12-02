@@ -150,5 +150,12 @@
   "err.permission": "Permission is required. Click the button again and allow access.",
   "err.tooMany": "That file is too large to import.",
   "report.restart": "Start over",
-  "write.mayNeedRestore": "The bookmark tree may have been partly changed. Use “Restore from snapshot” below to put it back."
+  "write.mayNeedRestore": "The bookmark tree may have been partly changed. Use “Restore from snapshot” below to put it back.",
+  "write.scopeNeeded": "Pick at least one area to overwrite: bookmarks bar, other bookmarks, or mobile bookmarks.",
+  "write.nothingToWrite": "Nothing to write — your bookmarks were left untouched.",
+  "write.confirmFirst": "Type {word} in the box first, then hit write.",
+  "write.contextLost": "This page was opened before the extension was updated, so it no longer works. Close it and reopen from the extension icon.",
+  "done.liveCount": "{n} bookmarks in the browser now",
+  "done.skipped": "{n} outside the write-back scope, left as they were",
+  "done.mismatch": "Careful: only {written} bookmarks were written, expected {expected}. Restore from the snapshot and try again."
 }
