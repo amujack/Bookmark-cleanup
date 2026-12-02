@@ -15,3 +15,10 @@ desktop.ini
 *.log
 *.tmp
 site/__probe.html
+
+# 本地测试时导出的书签备份 —— 内含完整浏览记录，绝不能提交
+bookmarks-*.html
+bookmarks-*.json
+*-backup-*.html
+*-backup-*.json
+bookmark-cleanup-backup*

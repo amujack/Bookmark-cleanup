@@ -142,6 +142,8 @@ Every push to `main` redeploys. `DEPLOY.md` covers the full sequence: custom dom
 
 Issues and pull requests are welcome. For anything touching `extension/src/shared/writer.js`, please include a test that proves the failure path still leaves the original bookmark tree intact.
 
+**Do not commit real bookmark exports.** A test `.html` or `.json` backup contains your entire browsing history. `.gitignore` catches the usual names (`bookmarks-*.html`, `*-backup-*.json`) but not every rename — check `git status` before you commit.
+
 For security issues, see [SECURITY.md](SECURITY.md) — please do not open a public issue.
 
 ## Licence

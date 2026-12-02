@@ -142,6 +142,8 @@ Cloudflare Pages → *Connect to Git* → 选本仓库，配置：
 
 欢迎提 issue 和 PR。涉及 `extension/src/shared/writer.js` 的改动，请附一个能证明「失败后原书签树仍然完好」的测试。
 
+**不要提交真实的书签导出文件。** 测试用的 `.html` / `.json` 备份里包含完整的浏览记录，`.gitignore` 已挡住常见的命名（`bookmarks-*.html`、`*-backup-*.json`），但改名之后就挡不住了。提交前用 `git status` 看一眼。
+
 安全问题请看 [SECURITY.md](SECURITY.md)，不要开公开 issue。
 
 ## 许可
