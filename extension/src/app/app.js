@@ -617,20 +617,20 @@ function createFolderAndMove() {
 
 // 进写入页时勾选“数据真正所在的分类”。上一次保存的设置全是空时（很容易在页面上
 // 手动取消掉），不要把一个空标准摆给用户——那是“点了覆盖写入却什么都没发生”的根源。
-function pickScope() {
+async function pickScope(roots) {
   const saved = settings.scope || {};
   if (saved.bar || saved.other || saved.mobile) return saved;
-  const roots = new Set(state.finalItems.map((item) => item.rootId || '1'));
+  const keys = new Set(state.finalItems.map((item) => bm.rootKeyOfItem(item, roots)));
   const fallback = {
-    bar: roots.has('1'),
-    other: roots.has('2'),
-    mobile: roots.has('3') && !roots.has('1') && !roots.has('2')
+    bar: keys.has('bar'),
+    other: keys.has('other'),
+    mobile: keys.has('mobile') && keys.size === 1
   };
   if (!fallback.bar && !fallback.other && !fallback.mobile) fallback.bar = true;
   return fallback;
 }
 
-function goWrite() {
+async function goWrite() {
   state.finalItems = bm.applyDecisions(state.items, state.decisions);
   const folders = new Set();
   for (const item of state.finalItems) {
@@ -647,11 +647,15 @@ function goWrite() {
     n: state.finalItems.length.toLocaleString(),
     f: folders.size.toLocaleString()
   });
-  const scope = pickScope();
+  const roots = await bm.resolveRootIds();
+  const scope = await pickScope(roots);
+  // 本机没有移动端书签这个根时直接不显示——勾了也写不进去
+  const mobileRow = $('#scopeMobile').closest('label');
+  if (mobileRow) mobileRow.hidden = !roots.mobile;
   $('#scopeBar').checked = scope.bar;
   $('#scopeOther').checked = scope.other;
-  $('#scopeMobile').checked = scope.mobile;
-  $('#mobileWarn').hidden = !scope.mobile;
+  $('#scopeMobile').checked = Boolean(scope.mobile && roots.mobile);
+  $('#mobileWarn').hidden = !$('#scopeMobile').checked;
   $('#confirmLabel').textContent = t('write.confirmTitle', { word: 'DELETE' });
   $('#confirmInput').value = '';
   $('#btnWrite').disabled = true;
@@ -734,8 +738,10 @@ async function doWrite() {
     const code = error && error.message;
     if (code === 'write-busy') {
       toast(t('write.busy'));
-    } else if (code === 'scope-empty' || code === 'scope-missing') {
+    } else if (code === 'scope-empty') {
       toast(t('write.scopeNeeded'));
+    } else if (code === 'scope-missing') {
+      toast(t('write.scopeMissing'));
     } else if (code === 'nothing-to-write') {
       toast(t('write.nothingToWrite'));
     } else if (String(code).includes('context invalidated')) {
@@ -987,6 +993,14 @@ function bind() {
     const ok = event.target.value.trim().toUpperCase() === 'DELETE';
     $('#btnWrite').disabled = !ok;
     $('#btnWrite').textContent = ok ? t('write.btn') : t('write.btnDisabled');
+  });
+
+  $('#confirmInput').addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    const button = $('#btnWrite');
+    if (state.writing || button.disabled) return;
+    event.preventDefault();
+    button.click();
   });
 
   $('#btnBackup').addEventListener('click', doBackup);

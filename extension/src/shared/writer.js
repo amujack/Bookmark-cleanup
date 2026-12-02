@@ -1,4 +1,5 @@
 import { getJournal, setJournal, setSnapshot, getSnapshot } from './store.js';
+import { ROOT_KEYS, resolveRootIds, rootKeyOfItem } from './bookmarks.js';
 
 const STAGING_TITLE = '__bookmark_cleanup_staging__';
 const LOCK_KEY = 'writeLock';
@@ -70,9 +71,9 @@ async function releaseLock(token) {
   if (writeLock && writeLock.token === token) await chrome.storage.local.remove(LOCK_KEY);
 }
 
-async function presentRootIds() {
-  const tree = await chrome.bookmarks.getTree();
-  return new Set(((tree[0] && tree[0].children) || []).map((node) => node.id));
+async function presentRoots() {
+  const ids = await resolveRootIds();
+  return ids;
 }
 
 /** 上一次写入中途被打断时，暂存目录会留在书签栏里；开写前先清掉 */
@@ -138,36 +139,43 @@ async function emitTree(node, parentId, tick) {
   }
 }
 
-export function selectedRootIds(scope) {
-  const ids = [];
-  if (scope.bar) ids.push('1');
-  if (scope.other) ids.push('2');
-  if (scope.mobile) ids.push('3');
-  return ids;
-}
-
 export async function writeBack(items, scope, onProgress = () => {}) {
-  const requested = selectedRootIds(scope);
-  if (!requested.length) throw new WriteError('scope-empty', 'init');
-
-  const present = await presentRootIds();
-  const rootIds = requested.filter((id) => present.has(id));
-  if (!rootIds.length) throw new WriteError('scope-missing', 'init');
+  // 根节点 id 必须从当前书签树里查：这个配置里 书签栏=1203、其他书签=1204，
+  // 按 "1"/"2"/"3" 硬找会一个根都匹配不上（旧版就是这么“点了没反应”的）。
+  const roots = await resolveRootIds();
+  const wanted = ROOT_KEYS.filter((key) => scope[key]);
+  const keys = wanted.filter((key) => roots[key]);
+  if (!keys.length) {
+    await setJournal({
+      status: 'blocked',
+      at: Date.now(),
+      reason: wanted.length ? 'no-matching-root' : 'scope-empty',
+      wanted,
+      roots
+    });
+    throw new WriteError(wanted.length ? 'scope-missing' : 'scope-empty', 'init');
+  }
 
   // 只写回落在勾选范围里的条目。范围外的条目保持原样，但要如实报给用户，
   // 不能让它们凭空消失（旧版是直接过滤掉，界面却按总数报“已写入”）。
-  const targets = (items || []).filter((item) => rootIds.includes(item.rootId || '1'));
-  const skipped = (items || []).length - targets.length;
+  const all = items || [];
+  const targets = [];
+  for (const item of all) {
+    const key = rootKeyOfItem(item, roots);
+    if (keys.includes(key) && roots[key]) targets.push({ item, key, rootId: roots[key] });
+  }
+  const skipped = all.length - targets.length;
   const total = targets.length;
   if (!total) throw new WriteError('nothing-to-write', 'init');
 
+  const rootIds = keys.map((key) => roots[key]);
   const token = await acquireLock();
 
   let done = 0;
   let stagingId = null;
   let phase = 'init';
 
-  await setJournal({ status: 'writing', startedAt: Date.now(), rootIds });
+  await setJournal({ status: 'writing', startedAt: Date.now(), rootIds, keys });
 
   try {
     await sweepStaleStaging(rootIds);
@@ -177,15 +185,15 @@ export async function writeBack(items, scope, onProgress = () => {}) {
     stagingId = staging.id;
 
     const buckets = new Map();
-    for (const rootId of rootIds) {
-      const sub = await chrome.bookmarks.create({ parentId: stagingId, title: rootId });
-      buckets.set(rootId, sub.id);
+    for (const key of keys) {
+      const sub = await chrome.bookmarks.create({ parentId: stagingId, title: roots[key] });
+      buckets.set(key, sub.id);
     }
 
     phase = 'emit';
-    for (const rootId of rootIds) {
-      const list = targets.filter((item) => (item.rootId || '1') === rootId);
-      await emitTree(buildTree(list), buckets.get(rootId), () => {
+    for (const key of keys) {
+      const list = targets.filter((target) => target.key === key).map((target) => target.item);
+      await emitTree(buildTree(list), buckets.get(key), () => {
         done += 1;
         onProgress(done, total);
       });
@@ -193,11 +201,11 @@ export async function writeBack(items, scope, onProgress = () => {}) {
 
     phase = 'verify';
     const created = await chrome.bookmarks.getChildren(stagingId);
-    if (created.length !== rootIds.length) throw new Error('staging-verify-failed');
+    if (created.length !== keys.length) throw new Error('staging-verify-failed');
     // 关键校验：清空原节点前，暂存区里的书签数必须和目标数一致。
     // 少一条都不行——否则下一步“清空 + 搬移”就是不可逆的数据丢失。
     let staged = 0;
-    for (const rootId of rootIds) staged += await countUrls(buckets.get(rootId));
+    for (const key of keys) staged += await countUrls(buckets.get(key));
     if (staged !== total) throw new Error(`staging-count-mismatch: ${staged}/${total}`);
 
     phase = 'clear';
@@ -210,11 +218,11 @@ export async function writeBack(items, scope, onProgress = () => {}) {
     }
 
     phase = 'move';
-    for (const rootId of rootIds) {
-      const children = await chrome.bookmarks.getChildren(buckets.get(rootId));
+    for (const key of keys) {
+      const children = await chrome.bookmarks.getChildren(buckets.get(key));
       let index = 0;
       for (const child of children) {
-        await chrome.bookmarks.move(child.id, { parentId: rootId, index });
+        await chrome.bookmarks.move(child.id, { parentId: roots[key], index });
         index += 1;
       }
     }
@@ -267,7 +275,11 @@ export async function restoreSnapshot() {
 
   await setJournal({ status: 'restoring', at: Date.now() });
   try {
-    for (const rootId of ['1', '2', '3']) {
+    // 同样不能用 "1"/"2"/"3" 写死：根节点 id 可能是 1203/1204 这种
+    const roots = await resolveRootIds();
+    for (const key of ROOT_KEYS) {
+      const rootId = roots[key];
+      if (!rootId) continue;
       let children = [];
       try {
         children = await chrome.bookmarks.getChildren(rootId);
@@ -278,9 +290,15 @@ export async function restoreSnapshot() {
         await chrome.bookmarks.removeTree(child.id);
       }
     }
-    for (const root of snapshot.tree.children || []) {
-      const target = ['1', '2', '3'].includes(root.id) ? root.id : '2';
-      await emitRaw(root, target);
+    const snapshotRoots = snapshot.tree.children || [];
+    for (let index = 0; index < snapshotRoots.length; index += 1) {
+      const node = snapshotRoots[index];
+      const id = String(node.id == null ? '' : node.id);
+      const key = ROOT_KEYS.find((name) => roots[name] === id) || ROOT_KEYS[index] || null;
+      // 本机没有对应的根（比如快照里带移动端）时并到“其他书签”，宁可位置不对也别丢
+      const target = (key && roots[key]) || roots.other || roots.bar;
+      if (!target) continue;
+      await emitRaw(node, target);
     }
     await setJournal({ status: 'done', restoredAt: Date.now() });
     return { ok: true, savedAt: snapshot.savedAt };

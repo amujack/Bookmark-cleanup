@@ -66,7 +66,7 @@
   "swipe.dup": "重复",
   "swipe.dupMore": "这条链接被保存了 {n} 次",
   "swipe.sameDomain": "同域名还有 {n} 个",
-  "swipe.hint": "下滚继续 · 上滚删除 · Z 撤销",
+  "swipe.hint": "滚轮：下滑保留 · 上滑删除",
   "swipe.progress": "第 {i} / {n} 条",
   "swipe.deleted": "已删 {n} 条",
   "swipe.kept": "保留 {n} 条",
@@ -157,5 +157,13 @@
   "write.contextLost": "这个页面是在扩展更新前打开的，已经失效。请关掉它，从扩展图标重新打开。",
   "done.liveCount": "浏览器现在共 {n} 条书签",
   "done.skipped": "另有 {n} 条不在写回范围，保持原样",
-  "done.mismatch": "注意：实际只写回 {written} 条，预期 {expected} 条。建议从快照还原后重试。"
+  "done.mismatch": "注意：实际只写回 {written} 条，预期 {expected} 条。建议从快照还原后重试。",
+  "key.keep": "保留",
+  "key.delete": "删除",
+  "key.category": "分类",
+  "key.open": "打开",
+  "key.undo": "撤销",
+  "key.back": "返回",
+  "write.enterHint": "输入 DELETE 后按 Enter 也能直接写入",
+  "write.scopeMissing": "勾选的分类在这个浏览器里不存在（比如没开同步时的移动端书签）。请改选书签栏或其他书签。"
 }

@@ -6,11 +6,49 @@ export const ROOTS = {
   mobile: { id: '3', labelKey: 'report.scopeMobile' }
 };
 
-export function rootKeyOf(rootId) {
-  if (rootId === '1') return 'bar';
-  if (rootId === '2') return 'other';
-  if (rootId === '3') return 'mobile';
+export const ROOT_KEYS = ['bar', 'other', 'mobile'];
+
+/*
+ * 根节点 id 并不总是 "1" / "2" / "3"。
+ * 从同步、导入或旧的配置文件恢复出来的书签树，根节点会带全局自增 id
+ * （实测见过 书签栏=1203、其他书签=1204）。写回如果按 "1"/"2"/"3" 去找，
+ * 就会一个根都匹配不上——旧版正是因此弹一句提示、一条书签都没写。
+ * 顺序由 Chrome 的模型保证：书签栏、其他书签、移动端书签；id 只能是辅助判断。
+ */
+export function rootIdsFromTree(root) {
+  const children = (root && root.children) || [];
+  const canonical = { 1: 'bar', 2: 'other', 3: 'mobile' };
+  const ids = { bar: null, other: null, mobile: null };
+  children.forEach((node, index) => {
+    const id = String(node.id);
+    const key = canonical[id] || ROOT_KEYS[index];
+    if (key && !ids[key]) ids[key] = id;
+  });
+  return ids;
+}
+
+export async function resolveRootIds() {
+  const tree = await chrome.bookmarks.getTree();
+  return rootIdsFromTree(tree[0]);
+}
+
+export function rootKeyOf(rootId, ids) {
+  const id = String(rootId == null ? '' : rootId);
+  if (ROOT_KEYS.includes(id)) return id;
+  if (ids) {
+    for (const key of ROOT_KEYS) {
+      if (ids[key] && ids[key] === id) return key;
+    }
+  }
+  if (id === '1') return 'bar';
+  if (id === '2') return 'other';
+  if (id === '3') return 'mobile';
   return 'bar';
+}
+
+/** 把条目上的 rootId（真实 id 或旧会话里的 key）统一成 bar / other / mobile */
+export function rootKeyOfItem(item, ids) {
+  return rootKeyOf(item && item.rootId, ids);
 }
 
 export function flattenBrowserTree(tree) {

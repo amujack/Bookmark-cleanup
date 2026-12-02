@@ -66,7 +66,7 @@
   "swipe.dup": "Duplicate",
   "swipe.dupMore": "This link is saved {n} times",
   "swipe.sameDomain": "{n} more from this domain",
-  "swipe.hint": "Scroll to continue · ↑ deletes · Z undoes",
+  "swipe.hint": "Wheel: scroll down to keep, up to delete",
   "swipe.progress": "{i} of {n}",
   "swipe.deleted": "{n} removed",
   "swipe.kept": "{n} kept",
@@ -157,5 +157,13 @@
   "write.contextLost": "This page was opened before the extension was updated, so it no longer works. Close it and reopen from the extension icon.",
   "done.liveCount": "{n} bookmarks in the browser now",
   "done.skipped": "{n} outside the write-back scope, left as they were",
-  "done.mismatch": "Careful: only {written} bookmarks were written, expected {expected}. Restore from the snapshot and try again."
+  "done.mismatch": "Careful: only {written} bookmarks were written, expected {expected}. Restore from the snapshot and try again.",
+  "key.keep": "Keep",
+  "key.delete": "Delete",
+  "key.category": "Category",
+  "key.open": "Open",
+  "key.undo": "Undo",
+  "key.back": "Back",
+  "write.enterHint": "Type DELETE and press Enter to write",
+  "write.scopeMissing": "The area you picked does not exist in this browser (mobile bookmarks need sync). Pick bookmarks bar or other bookmarks instead."
 }

@@ -728,3 +728,47 @@ h2 { font-size: 15px; font-weight: 500; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
+
+/* 键盘快捷键：直接把可用的键摆在按钮下面，不用猜 */
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 16px;
+  margin: 14px auto 2px;
+  max-width: 620px;
+  color: #6d7683;
+  font-size: 11.5px;
+}
+
+.keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.keys kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: #b9c2cf;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.keys em {
+  font-style: normal;
+  color: #7d8694;
+}
+
+@media (max-width: 460px) {
+  .keys { display: none; }
+}

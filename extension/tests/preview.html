@@ -156,6 +156,14 @@
           <span class="act-key">↓</span><span data-i18n="swipe.keep">Keep</span>
         </button>
       </div>
+      <div class="keys" id="keyLegend">
+        <span><kbd>Space</kbd><kbd>↓</kbd><em data-i18n="key.keep">Keep</em></span>
+        <span><kbd>↑</kbd><kbd>Del</kbd><em data-i18n="key.delete">Delete</em></span>
+        <span><kbd>C</kbd><em data-i18n="key.category">Category</em></span>
+        <span><kbd>O</kbd><em data-i18n="key.open">Open</em></span>
+        <span><kbd>Z</kbd><em data-i18n="key.undo">Undo</em></span>
+        <span><kbd>Esc</kbd><em data-i18n="key.back">Back</em></span>
+      </div>
       <div class="hint-row">
         <p class="hint" data-i18n="swipe.hint"></p>
         <button class="stop-link" id="btnStop">
@@ -199,6 +207,7 @@
           <input id="confirmInput" type="text" autocomplete="off" spellcheck="false">
         </label>
         <button class="btn btn-danger wide" id="btnWrite" disabled data-i18n="write.btn">Overwrite bookmarks</button>
+        <p class="hint" data-i18n="write.enterHint"></p>
         <p class="warn small" id="writeFailHint" hidden></p>
         <div class="progress-line" id="writeProgress" hidden>
           <div class="track"><i id="writeFill"></i></div>
@@ -227,6 +236,9 @@
         <div class="stat"><b id="doneMoved">0</b><span data-i18n="done.moved">Moved</span></div>
         <div class="stat"><b id="doneDeduped">0</b><span data-i18n="done.deduped">Duplicates merged</span></div>
       </div>
+
+      <p class="muted small" id="doneLive" hidden></p>
+      <p class="warn small" id="doneWarn" hidden></p>
 
       <div class="promo">
         <h2 data-i18n="done.promoTitle">Now give them a better home.</h2>

@@ -10,15 +10,18 @@ window.addEventListener('unhandledrejection', (e) => { document.querySelector('#
 window.addEventListener('error', (e) => { document.querySelector('#out').textContent = 'ERROR: ' + e.message; });
 let seq = 1000;
 let nodes = new Map();
+let ROOT_IDS = ['1', '2', '3'];
 
 function makeNode(id, title, url = null) {
   return { id, title, url, children: [] };
 }
-function reset() {
+function reset(ids = ['1', '2', '3']) {
   seq = 1000;
+  ROOT_IDS = ids;
   nodes = new Map();
-  for (const id of ['0', '1', '2', '3']) nodes.set(id, makeNode(id, id === '0' ? '' : 'root' + id));
-  nodes.get('0').children = ['1', '2', '3'];
+  nodes.set('0', makeNode('0', ''));
+  for (const id of ids) nodes.set(id, makeNode(id, 'root' + id));
+  nodes.get('0').children = [...ids];
 }
 function find(id) {
   return nodes.get(id);
@@ -54,7 +57,7 @@ chrome.storage = {
 
 chrome.bookmarks = {
   async getTree() {
-    return [{ id: '0', title: '', children: ['1', '2', '3'].map(cloneShallow) }];
+    return [{ id: '0', title: '', children: ROOT_IDS.map(cloneShallow) }];
   },
   async getChildren(id) {
     const node = find(id);
@@ -321,6 +324,28 @@ try {
 chrome.bookmarks.create = realCreate;
 eq('count mismatch aborts before clearing', Boolean(mismatchError && /staging-count-mismatch/.test(mismatchError.message)), true);
 eq('count mismatch leaves the original tree intact', JSON.stringify(titlesOf('1')), beforeMismatch);
+
+
+// 根节点 id 不是 1/2/3 的配置：从同步/导入恢复出来的书签树就是这种
+reset(['1203', '1204']);
+await chrome.bookmarks.create({ parentId: '1203', title: 'Old', url: 'https://old.example/' });
+const custom = await writeBack(
+  [{ title: 'New', url: 'https://new.example/', path: [], rootId: '1203' }],
+  { bar: true, other: true, mobile: false }
+);
+eq('non-standard root ids: write succeeds', custom.written, 1);
+eq('non-standard root ids: bar replaced in place', titlesOf('1203'), ['New']);
+eq('non-standard root ids: other untouched', titlesOf('1204'), []);
+
+// 旧会话里的条目还带着 '1'，也要能落到真实的书签栏
+reset(['1203', '1204']);
+await chrome.bookmarks.create({ parentId: '1203', title: 'Old', url: 'https://old.example/' });
+const legacy = await writeBack(
+  [{ title: 'Legacy', url: 'https://legacy.example/', path: [], rootId: '1' }],
+  { bar: true, other: false, mobile: false }
+);
+eq('legacy rootId 1 maps to the real bar', titlesOf('1203'), ['Legacy']);
+eq('legacy write reports one bookmark', legacy.written, 1);
 
 document.querySelector('#out').innerHTML =
   lines.map((l) => (l.startsWith('FAIL') ? `<span class="fail">${l}</span>` : `<span class="ok">${l}</span>`)).join('\n') +
